@@ -42,11 +42,11 @@
       "started": "2026-05-28",
       "body": "A family of handheld consoles built from one monorepo.\n\n| Spec | tinyfun | bigfun | megafun |\n|---|---|---|---|\n| Board | LOLIN S3 Mini Pro | ESP32-S3 SuperMini | ESP32-S3 SuperMini |\n| Screen | 128×128 GC9107 | 2.0\" 320×240 ST7789 | 2.0\" 320×240 ST7789 |\n| Input | 3 buttons | d-pad + two triggers | XY joystick + click |\n| Layout | portrait | landscape | landscape |\n\ntinyfun and bigfun run the same six slots, each game adapting to the hardware it\nlands on: lean and legible on three buttons, grown into sprites and particle\njuice on six. Sometimes the slot holds a different game entirely. Invaders\nbecomes Galaga on the wide board, Breakout becomes Arkanoid.\n\nTetris · Breakout · Snake · Invaders/Galaga · SkyGrid · Backgammon\n\nmegafun runs its own set on a joystick-native framework, and shares exactly the\npiece that has to stay in lockstep: the backgammon rules engine and the ESP-NOW\nlink, so all three can play each other.\n\n## How it holds together\n\n`common/` never names a GPIO or a screen size. Pins live only in each board's\n`Config.h`, and shared code branches on two capability flags those boards\ndeclare, `KF_LANDSCAPE` and `KF_DPAD`. megafun is the reason there are two: it's\nlandscape but joystick, which one flag couldn't express. Adding a board means\ndeclaring its capabilities, not adding a device identity.\n\nThe engine is a non-blocking contract (`init` / `update(dt)` / `render`) at a\nfixed 60 Hz, with every game placement-new'd into a single 12 KB arena that fails\nto compile if it won't fit. Two rules earned the hard way: the framebuffer is\npinned to SRAM because PSRAM faults on per-pixel writes, and the quit chord is\nun-swallowable, so a misbehaving game can never trap you inside it.\n\nFavourites among the six: **SkyGrid**, an original software 3D renderer with no\nz-buffer that pushes 128 triangles at 60 fps, and **Backgammon**, fully\nrules-checked and unit-tested, playing 2-ply expectimax on bigfun with a doubling\ncube, Crawford rule and NVS match save.",
       "stats": {
-        "entries": 21,
-        "photos": 26,
-        "daysActive": 175,
+        "entries": 22,
+        "photos": 29,
+        "daysActive": 179,
         "firstEntry": "2026-05-28",
-        "lastEntry": "2026-11-18"
+        "lastEntry": "2026-11-22"
       },
       "git": null,
       "picturesOverTime": [
@@ -175,10 +175,47 @@
           "src": "/buildlog/kfun/media/tinyfun-m1-3d-exploded.jpg",
           "kind": "render",
           "caption": "Back side exploded: SuperMini, MAX98357A, 1609 speaker, switch, 500 mAh cell"
+        },
+        {
+          "date": "2026-11-22",
+          "src": "/buildlog/kfun/media/tinyproto-front.jpg"
+        },
+        {
+          "date": "2026-11-22",
+          "src": "/buildlog/kfun/media/tinyproto-back.jpg",
+          "caption": "ESP32-S3 SuperMini on the back of the screen"
+        },
+        {
+          "date": "2026-11-22",
+          "src": "/buildlog/kfun/media/tinyproto-skygrid.mp4",
+          "poster": "/buildlog/kfun/media/tinyproto-skygrid.jpg"
         }
       ],
-      "lastEntry": "2026-11-18",
+      "lastEntry": "2026-11-22",
       "entries": [
+        {
+          "date": "2026-11-22",
+          "title": "Protoboard tinyFun: 240×240, five buttons",
+          "tags": [
+            "tinyfun",
+            "protoboard",
+            "display"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/kfun/media/tinyproto-front.jpg"
+            },
+            {
+              "src": "/buildlog/kfun/media/tinyproto-back.jpg",
+              "caption": "ESP32-S3 SuperMini on the back of the screen"
+            },
+            {
+              "src": "/buildlog/kfun/media/tinyproto-skygrid.mp4",
+              "poster": "/buildlog/kfun/media/tinyproto-skygrid.jpg"
+            }
+          ],
+          "body": "Built a protoboard tinyFun to port games on until the M1 boards land: an ESP32-S3 SuperMini, a 240×240 ST7789 and five buttons. The screen takes the six pins down one side of the SuperMini and the buttons sit on the other side. That pin map doesn't match M1. I'll sort out the move when the boards arrive.\n\nIt lives on its own branch, tinyfun-proto.\n\n> **Trap:** the first bring-up was a blank screen with the backlight on. This breakout is the 6-pin version with CS and no reset line, not the 7-pin no-CS screen M1 uses. It needed SPI mode 0 and a software reset at boot.\n\nEvery game was designed on a 128px grid. Instead of stretching the frame, the 240 build scales each coordinate at draw time and uses a larger font set, so text and lines stay crisp. Gameplay still runs on the 128 grid and plays the same.\n\n- **Launcher cards:** redrawn natively. The 1-bit wordmarks get a clean 2× with smoothed diagonals instead of an uneven 1.875× stretch.\n- **UP and DOWN:** Snake steers by direction, Tetris gets soft drop, and Backgammon picks checker and target separately."
+        },
         {
           "date": "2026-11-18",
           "title": "M1 ordered: 20 boards from JLC",
@@ -4718,6 +4755,31 @@
     {
       "build": "kfun",
       "buildTitle": "kFun",
+      "date": "2026-11-22",
+      "title": "Protoboard tinyFun: 240×240, five buttons",
+      "tags": [
+        "tinyfun",
+        "protoboard",
+        "display"
+      ],
+      "media": [
+        {
+          "src": "/buildlog/kfun/media/tinyproto-front.jpg"
+        },
+        {
+          "src": "/buildlog/kfun/media/tinyproto-back.jpg",
+          "caption": "ESP32-S3 SuperMini on the back of the screen"
+        },
+        {
+          "src": "/buildlog/kfun/media/tinyproto-skygrid.mp4",
+          "poster": "/buildlog/kfun/media/tinyproto-skygrid.jpg"
+        }
+      ],
+      "body": "Built a protoboard tinyFun to port games on until the M1 boards land: an ESP32-S3 SuperMini, a 240×240 ST7789 and five buttons. The screen takes the six pins down one side of the SuperMini and the buttons sit on the other side. That pin map doesn't match M1. I'll sort out the move when the boards arrive.\n\nIt lives on its own branch, tinyfun-proto.\n\n> **Trap:** the first bring-up was a blank screen with the backlight on. This breakout is the 6-pin version with CS and no reset line, not the 7-pin no-CS screen M1 uses. It needed SPI mode 0 and a software reset at boot.\n\nEvery game was designed on a 128px grid. Instead of stretching the frame, the 240 build scales each coordinate at draw time and uses a larger font set, so text and lines stay crisp. Gameplay still runs on the 128 grid and plays the same.\n\n- **Launcher cards:** redrawn natively. The 1-bit wordmarks get a clean 2× with smoothed diagonals instead of an uneven 1.875× stretch.\n- **UP and DOWN:** Snake steers by direction, Tetris gets soft drop, and Backgammon picks checker and target separately."
+    },
+    {
+      "build": "kfun",
+      "buildTitle": "kFun",
       "date": "2026-11-18",
       "title": "M1 ordered: 20 boards from JLC",
       "tags": [
@@ -8132,5 +8194,5 @@
       "body": "First commit, and the core loop worked the same day: build a setlist, save it as a prediction.\n\nThe build-a-setlist UI went up first. Drop songs into slots, reorder them, add sets as you go. Then the song database, seeded out of several phish.net endpoints and cached to a local JSON file so the game isn't hammering their API on every page load."
     }
   ],
-  "generatedAt": "2026-11-19T14:52:27.728Z"
+  "generatedAt": "2026-11-22T23:44:37.663Z"
 }
