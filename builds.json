@@ -38,8 +38,8 @@
       "started": "2026-06-13",
       "body": "A desktop ADS-B scope on a round LCD. It paints live traffic around my home onto\na green sonar grid: a rotating sweep with a comet trail, heading triangles with\nspeed vectors out front, callsign and type and altitude tags, and anything out of\nrange parked as a bearing dot on the rim. Data comes from the public adsb.fi\nopendata API over HTTPS, no local receiver, polled every 3 seconds for up to 64\naircraft.\n\nThe hardware is a GC9A01 1.28\" round LCD (240×240, LovyanGFX) on an ESP32-S3\nSuper Mini (8 MB flash), in a four-print case with a tactile range button. It\nsets itself up from a phone and updates over Wi-Fi.\n\n## How it's built\n\nTLS eats RAM, so the whole thing is written around the heap:\n\n- render into an 8-bit off-screen sprite, chosen specifically to survive the\n  pressure of a live HTTPS poll\n- stream-parse the JSON through a field filter, so the body is never held whole\n- check the heap *before* opening the socket\n\nBetween polls each plane dead-reckons forward from its last heading and speed, so\nmotion stays smooth at 30 fps. That's capped: a dropped poll or an outage can't\nfling a target off the edge.\n\nThere's a gzipped SPA baked into flash as well, served off the device itself:\nradar, flight list, stats and detail cards off `/api/flights`, with the browser\nenriching routes and photos from adsbdb and planespotters.",
       "stats": {
-        "entries": 14,
-        "photos": 17,
+        "entries": 15,
+        "photos": 18,
         "daysActive": 170,
         "firstEntry": "2026-06-13",
         "lastEntry": "2026-11-29"
@@ -123,12 +123,35 @@
         },
         {
           "date": "2026-11-29",
+          "src": "/buildlog/radar/media/ships-strip.jpg",
+          "kind": "screenshot",
+          "caption": "Before map v4: ships on a blank chart, no coastline yet"
+        },
+        {
+          "date": "2026-11-29",
           "src": "/buildlog/radar/media/cyd-case.mp4",
           "poster": "/buildlog/radar/media/cyd-case.jpg"
         }
       ],
       "lastEntry": "2026-11-29",
       "entries": [
+        {
+          "date": "2026-11-29",
+          "title": "tinyships: the CYD watches boats too",
+          "tags": [
+            "cyd",
+            "ais",
+            "ships"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/radar/media/ships-strip.jpg",
+              "kind": "screenshot",
+              "caption": "Before map v4: ships on a blank chart, no coastline yet"
+            }
+          ],
+          "body": "The CYD can watch ships instead of planes now. Planes stay the default. Tap the count pill, or Watch in Settings, and pick Planes or Ships. Switching restarts the radar.\n\nShip positions come from AIS through aisstream. The API key stays on the DigitalOcean droplet, which runs an AIS proxy next to the route proxy, so no radar ever holds it.\n\n- **Paper chart:** ranges in nautical miles, 0.5 to 16. The strip under the map names the nearest ship with its type, speed and distance. Tap it for the ship's card.\n- **Coastlines:** map v4 adds six chart layers next to the six plane layers, so the shore shows in ship mode.\n- **Calm water:** inland, with no ships in range, the strip says how far away the nearest one is and offers a Planes button.\n\n> **Trap:** a code review caught that a refused request (403) from the proxy looked like a dead feed to the radar, which would have rebooted it every 20 minutes. Any reply now counts as a live feed."
+        },
         {
           "date": "2026-11-29",
           "title": "The CYD in its case, and Wi-Fi updates that stick",
@@ -4818,6 +4841,25 @@
       "build": "radar",
       "buildTitle": "tinyradar",
       "date": "2026-11-29",
+      "title": "tinyships: the CYD watches boats too",
+      "tags": [
+        "cyd",
+        "ais",
+        "ships"
+      ],
+      "media": [
+        {
+          "src": "/buildlog/radar/media/ships-strip.jpg",
+          "kind": "screenshot",
+          "caption": "Before map v4: ships on a blank chart, no coastline yet"
+        }
+      ],
+      "body": "The CYD can watch ships instead of planes now. Planes stay the default. Tap the count pill, or Watch in Settings, and pick Planes or Ships. Switching restarts the radar.\n\nShip positions come from AIS through aisstream. The API key stays on the DigitalOcean droplet, which runs an AIS proxy next to the route proxy, so no radar ever holds it.\n\n- **Paper chart:** ranges in nautical miles, 0.5 to 16. The strip under the map names the nearest ship with its type, speed and distance. Tap it for the ship's card.\n- **Coastlines:** map v4 adds six chart layers next to the six plane layers, so the shore shows in ship mode.\n- **Calm water:** inland, with no ships in range, the strip says how far away the nearest one is and offers a Planes button.\n\n> **Trap:** a code review caught that a refused request (403) from the proxy looked like a dead feed to the radar, which would have rebooted it every 20 minutes. Any reply now counts as a live feed."
+    },
+    {
+      "build": "radar",
+      "buildTitle": "tinyradar",
+      "date": "2026-11-29",
       "title": "The CYD in its case, and Wi-Fi updates that stick",
       "tags": [
         "cyd",
@@ -8316,5 +8358,5 @@
       "body": "First commit, and the core loop worked the same day: build a setlist, save it as a prediction.\n\nThe build-a-setlist UI went up first. Drop songs into slots, reorder them, add sets as you go. Then the song database, seeded out of several phish.net endpoints and cached to a local JSON file so the game isn't hammering their API on every page load."
     }
   ],
-  "generatedAt": "2026-11-29T15:22:59.202Z"
+  "generatedAt": "2026-11-30T02:53:32.346Z"
 }
