@@ -1,6 +1,118 @@
 {
   "builds": [
     {
+      "slug": "misc",
+      "title": "Miscellaneous",
+      "status": "active",
+      "kind": "hybrid",
+      "summary": "One-off builds, fixes and fleet chores that don't need a page of their own.",
+      "stack": [
+        "WLED",
+        "ESP32",
+        "TypeScript",
+        "React"
+      ],
+      "tags": [
+        "misc",
+        "wled"
+      ],
+      "rung": null,
+      "facts": {},
+      "repo": null,
+      "hero": "/buildlog/misc/media/mcp-cube.jpg",
+      "heroVideo": null,
+      "links": [],
+      "started": "2026-11-30",
+      "body": "The catch-all for small things: one-night projects, fixes to pieces already on the\nwall, and tools that keep the rest running. Each entry stands on its own.\n\nThe first resident is WLED Configger, a local web app for setting up the room's\nWLED controllers. WLED's own settings pages work one device at a time. With 15 to\n25 of them, describing each layout once and pushing it is less work.",
+      "stats": {
+        "entries": 3,
+        "photos": 5,
+        "daysActive": 2,
+        "firstEntry": "2026-11-30",
+        "lastEntry": "2026-12-01"
+      },
+      "git": null,
+      "picturesOverTime": [
+        {
+          "date": "2026-11-30",
+          "src": "/buildlog/misc/media/circle-triangle-tower.jpg"
+        },
+        {
+          "date": "2026-11-30",
+          "src": "/buildlog/misc/media/pipecox-rings.jpg",
+          "caption": "Pipecox: 40 LEDs facing out, 88 facing the mask"
+        },
+        {
+          "date": "2026-11-30",
+          "src": "/buildlog/misc/media/disc-rings-test.jpg",
+          "caption": "One color per ring: 1, 8, 12, 16, 24, 32, 40, 48 and 60 LEDs"
+        },
+        {
+          "date": "2026-12-01",
+          "src": "/buildlog/misc/media/mcp-cube.jpg",
+          "caption": "24 LEDs per loop, 8 loops up the sides, 42 on top"
+        },
+        {
+          "date": "2026-12-01",
+          "src": "/buildlog/misc/media/hexagons-tube.jpg"
+        }
+      ],
+      "lastEntry": "2026-12-01",
+      "entries": [
+        {
+          "date": "2026-12-01",
+          "title": "Hexagons, power budgets and a glued-shut cube",
+          "tags": [
+            "wled",
+            "power"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/misc/media/mcp-cube.jpg",
+              "caption": "24 LEDs per loop, 8 loops up the sides, 42 on top"
+            },
+            {
+              "src": "/buildlog/misc/media/hexagons-tube.jpg"
+            }
+          ],
+          "body": "Board four drives 12 hexagons with 262 LEDs, a dense strip in an acrylic tube along the guitar rail, and a 16×16 panel. Colors mix inside each hexagon, so for now they're mapped as one stack from the bottom up, not hexagon by hexagon.\n\nPower limits now match the supplies: 4.5 A on the four 5 A Sparkle Motions, 9 A on mcp's 10 A supply and 2.7 A on wall-fizzle's 3 A. Changing only the power limit tripped the reboot race again, so push now waits for every output setting before it reboots.\n\nmcp was the first one I built: one strip wrapped around an inner box and glued shut before I knew better. Lighting every 22nd, 23rd and 24th LED in three colors found the wrap. Only the 24s stacked straight up above the cord, so it's eight 24-LED loops up the sides, then a loop and an 18-LED center on top. Mapped as a 24-wide band with the top as the last two rows, effects climb the sides and roll over the top at 45 fps.\n\nPipecox's two rings run in opposite directions, so ring fixtures now take a direction per ring."
+        },
+        {
+          "date": "2026-11-30",
+          "title": "Room rebuild, boards one to three",
+          "tags": [
+            "wled",
+            "sparkle-motion"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/misc/media/circle-triangle-tower.jpg"
+            },
+            {
+              "src": "/buildlog/misc/media/pipecox-rings.jpg",
+              "caption": "Pipecox: 40 LEDs facing out, 88 facing the mask"
+            }
+          ],
+          "body": "The room's single-purpose WLED players are being replaced by five Adafruit Sparkle Motions with three outputs each, plus two Gledopto boards. Each board was mapped the same way: one color per output to see what's wired where, then test patterns and photos to count the LEDs.\n\n- **Board one:** the 241-LED circle, a 12×6 triangle grid and the ice tower. The tower stayed dark until its cable was reseated, so a loose connection. Its layout is still a placeholder.\n- **Board two:** an 85-LED corner strip, two shelf strips of 50 and 37, a lamp with 16- and 8-LED rings, and an 8×32 grid that isn't serpentine. The tall corner makes the canvas 85 rows high, which runs at 20 fps.\n- **Board three:** pipecox, a mask framed by two rings; the multi-bug strip of 24 under the bugs in acrylic; and two chained 8×32 panels under the monitor. A bad wire in a screw terminal kept the panels dark until it was redone.\n\nEach board now boots into Distortion Waves across its whole canvas."
+        },
+        {
+          "date": "2026-11-30",
+          "title": "WLED Configger: describe the LEDs once, push to the board",
+          "tags": [
+            "wled",
+            "tools"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/misc/media/disc-rings-test.jpg",
+              "caption": "One color per ring: 1, 8, 12, 16, 24, 32, 40, 48 and 60 LEDs"
+            }
+          ],
+          "body": "WLED Configger handles the fiddly part of WLED: outputs, pins, LED counts and 2D panels. Import reads a board's current setup without changing it and saves a backup. The layout is drawn on a canvas, and push writes it, reboots the board and checks that it stuck. Every device is a YAML file in a git repo, so each import, edit, backup and push is a commit.\n\nStrips can sit on the 2D canvas as rows, so matrix effects run across strips and panels together.\n\nRings came next. A 241-LED disc of nine concentric rings can't be described with WLED's panels, so the app generates a ledmap.json instead. Every LED gets its own grid cell, the one nearest its real position: on a 19×19 grid none is more than 0.7 of a cell off.\n\n> **Trap:** the first real push failed. Sending new outputs with `\"rb\":true` reboots WLED before it saves them. Push now writes, waits until the outputs are live, then reboots."
+        }
+      ]
+    },
+    {
       "slug": "noodle",
       "title": "Noodle 2K",
       "status": "active",
@@ -4859,6 +4971,63 @@
   ],
   "recent": [
     {
+      "build": "misc",
+      "buildTitle": "Miscellaneous",
+      "date": "2026-12-01",
+      "title": "Hexagons, power budgets and a glued-shut cube",
+      "tags": [
+        "wled",
+        "power"
+      ],
+      "media": [
+        {
+          "src": "/buildlog/misc/media/mcp-cube.jpg",
+          "caption": "24 LEDs per loop, 8 loops up the sides, 42 on top"
+        },
+        {
+          "src": "/buildlog/misc/media/hexagons-tube.jpg"
+        }
+      ],
+      "body": "Board four drives 12 hexagons with 262 LEDs, a dense strip in an acrylic tube along the guitar rail, and a 16×16 panel. Colors mix inside each hexagon, so for now they're mapped as one stack from the bottom up, not hexagon by hexagon.\n\nPower limits now match the supplies: 4.5 A on the four 5 A Sparkle Motions, 9 A on mcp's 10 A supply and 2.7 A on wall-fizzle's 3 A. Changing only the power limit tripped the reboot race again, so push now waits for every output setting before it reboots.\n\nmcp was the first one I built: one strip wrapped around an inner box and glued shut before I knew better. Lighting every 22nd, 23rd and 24th LED in three colors found the wrap. Only the 24s stacked straight up above the cord, so it's eight 24-LED loops up the sides, then a loop and an 18-LED center on top. Mapped as a 24-wide band with the top as the last two rows, effects climb the sides and roll over the top at 45 fps.\n\nPipecox's two rings run in opposite directions, so ring fixtures now take a direction per ring."
+    },
+    {
+      "build": "misc",
+      "buildTitle": "Miscellaneous",
+      "date": "2026-11-30",
+      "title": "Room rebuild, boards one to three",
+      "tags": [
+        "wled",
+        "sparkle-motion"
+      ],
+      "media": [
+        {
+          "src": "/buildlog/misc/media/circle-triangle-tower.jpg"
+        },
+        {
+          "src": "/buildlog/misc/media/pipecox-rings.jpg",
+          "caption": "Pipecox: 40 LEDs facing out, 88 facing the mask"
+        }
+      ],
+      "body": "The room's single-purpose WLED players are being replaced by five Adafruit Sparkle Motions with three outputs each, plus two Gledopto boards. Each board was mapped the same way: one color per output to see what's wired where, then test patterns and photos to count the LEDs.\n\n- **Board one:** the 241-LED circle, a 12×6 triangle grid and the ice tower. The tower stayed dark until its cable was reseated, so a loose connection. Its layout is still a placeholder.\n- **Board two:** an 85-LED corner strip, two shelf strips of 50 and 37, a lamp with 16- and 8-LED rings, and an 8×32 grid that isn't serpentine. The tall corner makes the canvas 85 rows high, which runs at 20 fps.\n- **Board three:** pipecox, a mask framed by two rings; the multi-bug strip of 24 under the bugs in acrylic; and two chained 8×32 panels under the monitor. A bad wire in a screw terminal kept the panels dark until it was redone.\n\nEach board now boots into Distortion Waves across its whole canvas."
+    },
+    {
+      "build": "misc",
+      "buildTitle": "Miscellaneous",
+      "date": "2026-11-30",
+      "title": "WLED Configger: describe the LEDs once, push to the board",
+      "tags": [
+        "wled",
+        "tools"
+      ],
+      "media": [
+        {
+          "src": "/buildlog/misc/media/disc-rings-test.jpg",
+          "caption": "One color per ring: 1, 8, 12, 16, 24, 32, 40, 48 and 60 LEDs"
+        }
+      ],
+      "body": "WLED Configger handles the fiddly part of WLED: outputs, pins, LED counts and 2D panels. Import reads a board's current setup without changing it and saves a backup. The layout is drawn on a canvas, and push writes it, reboots the board and checks that it stuck. Every device is a YAML file in a git repo, so each import, edit, backup and push is a commit.\n\nStrips can sit on the 2D canvas as rows, so matrix effects run across strips and panels together.\n\nRings came next. A 241-LED disc of nine concentric rings can't be described with WLED's panels, so the app generates a ledmap.json instead. Every LED gets its own grid cell, the one nearest its real position: on a 19×19 grid none is more than 0.7 of a cell off.\n\n> **Trap:** the first real push failed. Sending new outputs with `\"rb\":true` reboots WLED before it saves them. Push now writes, waits until the outputs are live, then reboots."
+    },
+    {
       "build": "noodle",
       "buildTitle": "Noodle 2K",
       "date": "2026-11-29",
@@ -8397,5 +8566,5 @@
       "body": "First commit, and the core loop worked the same day: build a setlist, save it as a prediction.\n\nThe build-a-setlist UI went up first. Drop songs into slots, reorder them, add sets as you go. Then the song database, seeded out of several phish.net endpoints and cached to a local JSON file so the game isn't hammering their API on every page load."
     }
   ],
-  "generatedAt": "2026-11-30T13:25:10.510Z"
+  "generatedAt": "2026-12-01T15:39:50.638Z"
 }
