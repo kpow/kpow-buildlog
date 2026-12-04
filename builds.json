@@ -1,6 +1,499 @@
 {
   "builds": [
     {
+      "slug": "noodle",
+      "title": "Noodle 2K",
+      "status": "active",
+      "kind": "hardware",
+      "summary": "A one-tray LED instrument: an ESP32-S3 console driving a wireless fleet of panels, a disco ball and a dial remote.",
+      "stack": [
+        "ESP32-S3",
+        "ESP32-C3",
+        "ESP-NOW",
+        "FastLED",
+        "FreeRTOS",
+        "MatrixPortal S3",
+        "Protomatter",
+        "PlatformIO"
+      ],
+      "tags": [
+        "led",
+        "esp-now",
+        "firmware",
+        "distributed"
+      ],
+      "rung": "light → solder",
+      "facts": {
+        "satellites": "6",
+        "effects": "22",
+        "palettes": "23"
+      },
+      "repo": "kpow/noodlez-v2",
+      "hero": "/buildlog/noodle/media/noodle-2k-hero.jpg",
+      "heroVideo": "/buildlog/noodle/media/noodle-2k-hero.mp4",
+      "links": [
+        {
+          "label": "repo",
+          "url": "https://github.com/kpow/noodlez-v2"
+        }
+      ],
+      "started": "2026-03-23",
+      "body": "A modular LED light instrument that turned into a distributed system, then got\npulled back together onto one tray. It's had three names along the way.\n\n## Noodle → NoodleLab → Noodle 2K\n\n**Noodle** (March 2026) was a breadboard: one controller, a few LED grids and\nfilaments, and a rat's nest of jumpers. It worked, barely, and every new surface\nmeant more wires.\n\n**NoodleLab** (April–July) rebuilt it on an Adafruit FeatherS3 with STEMMA-QT\nparts. When an external 8×8 hit the GPIO wall, every LED surface became its own\nESP32-C3 satellite over ESP-NOW: an audio sat, a 1×30 bar, 8×8, 16×16 and 12×8\nmatrices, a motorized disco ball and a haptic dial remote. It scaled by adding\nboards, not pins.\n\n**Noodle 2K** (from August 29) came out of a strip-to-bare-MCU rebuild. The\nfilaments and the PCA9685 went for good, the 16×16 moved onto a console pin, the\nicon and 12×8 sats were retired, and everything moved onto one tray behind silver\ndiffusers. It's LEDs only now.\n\n## What's running now\n\nThe **console** is still the FeatherS3, now with a 2.4\" ST7789 mounted landscape\nfor a 320×240 UI and a Chladni resonant-plate visualizer as the screensaver. It\ndrives a 12×4 matrix, a 4×8 FeatherWing and the 16×16 directly. It never joins\nWiFi: it scans channels 1, 6 and 11 at boot and runs ESP-NOW on the quietest.\n\nOver ESP-NOW:\n\n- a **1×30 RGBW bar** arc\n- an **audio sat** with an INMP441 mic, broadcasting bass, mid, treble and beat so\n  the whole fleet reacts together\n- the **disco ball**: stepper, spot LED and OLED, on its own supply\n- the **dial**, a round 1.8\" knob with touch and haptics that mirrors the\n  console's state\n- two **HUB75 panels** on MatrixPortal S3 boards, a 64×32 and a 128×64, fed the\n  same packets side by side until one is retired\n\n**Palettes** are now one shared set for the whole Noodle family (vizSpot and vizMac use it too), with a lab editor. A LIVE slot generates palettes that morph in, carried over the wire as protocol v12.\n\n**22 effects**, including a trimmed port of WLED's 2D particle system and a\n16-band GEQ, all render through **23 palettes**. The hub75 panels also run the\n**Patternflow bank**: JavaScript patterns hand-ported to C++, plus my own Mondrian.\n\n**Controls:** three NeoPixel encoders, a NeoSlider, capacitive touch pads that pick\nthe target (matrix, disco or Patternflow), a nav encoder, and two Qwiic buttons.\nGreen steps patterns; red rolls a random palette.\n\n## Why it's built this way\n\nThe distributed architecture wasn't a flourish — it was running out of GPIO and\nrefusing to stop adding panels. Moving each surface to its own wireless board\nmeans the system scales by adding *boards*, not pins.",
+      "stats": {
+        "entries": 25,
+        "photos": 19,
+        "daysActive": 257,
+        "firstEntry": "2026-03-25",
+        "lastEntry": "2026-12-04"
+      },
+      "git": null,
+      "picturesOverTime": [
+        {
+          "date": "2026-03-25",
+          "src": "/buildlog/noodle/media/noodlez-lab-proximity.mp4",
+          "poster": "/buildlog/noodle/media/noodlez-lab-proximity.jpg"
+        },
+        {
+          "date": "2026-04-05",
+          "src": "/buildlog/noodle/media/icon-slideshow.mp4",
+          "poster": "/buildlog/noodle/media/icon-slideshow.jpg"
+        },
+        {
+          "date": "2026-04-06",
+          "src": "/buildlog/noodle/media/feathers3-rig.jpg"
+        },
+        {
+          "date": "2026-04-11",
+          "src": "/buildlog/noodle/media/fiber.jpg"
+        },
+        {
+          "date": "2026-04-15",
+          "src": "/buildlog/noodle/media/hero.jpg"
+        },
+        {
+          "date": "2026-04-19",
+          "src": "/buildlog/noodle/media/neoslider-sweep.mp4",
+          "poster": "/buildlog/noodle/media/neoslider-sweep.jpg"
+        },
+        {
+          "date": "2026-05-09",
+          "src": "/buildlog/noodle/media/hex-orb.jpg"
+        },
+        {
+          "date": "2026-05-16",
+          "src": "/buildlog/noodle/media/lit-desk.jpg"
+        },
+        {
+          "date": "2026-05-27",
+          "src": "/buildlog/noodle/media/disco-skull.jpg"
+        },
+        {
+          "date": "2026-09-07",
+          "src": "/buildlog/noodle/media/kaleido-panels.mp4",
+          "poster": "/buildlog/noodle/media/noodle-2k-lit.jpg",
+          "caption": "Kaleidoscope on the 64×32 hub75 and the 16×16, the dial mirroring"
+        },
+        {
+          "date": "2026-09-07",
+          "src": "/buildlog/noodle/media/two-hub75.mp4",
+          "poster": "/buildlog/noodle/media/two-hub75.jpg",
+          "caption": "Second hub75 board up, both panels running"
+        },
+        {
+          "date": "2026-09-07",
+          "src": "/buildlog/noodle/media/tray-unlit.jpg"
+        },
+        {
+          "date": "2026-09-16",
+          "src": "/buildlog/noodle/media/mondrian-compositions.jpg",
+          "kind": "render",
+          "caption": "Three compositions from one run"
+        },
+        {
+          "date": "2026-09-17",
+          "src": "/buildlog/noodle/media/mondrian-colors.jpg",
+          "kind": "render",
+          "caption": "One layout at five settings of the Color knob"
+        },
+        {
+          "date": "2026-09-23",
+          "src": "/buildlog/noodle/media/dial-bank-list.jpg",
+          "kind": "render",
+          "caption": "The list, and the view after a tap launches it"
+        },
+        {
+          "date": "2026-09-23",
+          "src": "/buildlog/noodle/media/twisted-tunnel.mp4",
+          "poster": "/buildlog/noodle/media/twisted-tunnel.jpg"
+        },
+        {
+          "date": "2026-09-23",
+          "src": "/buildlog/noodle/media/twisted-tunnel-knobs.jpg",
+          "kind": "render",
+          "caption": "Tilt 0, 0.25 and 0.5, then Color at 0.2 and 0.8"
+        },
+        {
+          "date": "2026-11-29",
+          "src": "/buildlog/noodle/media/pattern-portal.jpg",
+          "kind": "screenshot"
+        },
+        {
+          "date": "2026-12-04",
+          "src": "/buildlog/noodle/media/full-rig-patterns.mp4",
+          "poster": "/buildlog/noodle/media/full-rig-patterns.jpg"
+        }
+      ],
+      "lastEntry": "2026-12-04",
+      "entries": [
+        {
+          "date": "2026-12-04",
+          "title": "Waveshare P5 is back, and it listens",
+          "tags": [
+            "hub75",
+            "audio",
+            "satellites"
+          ],
+          "media": [],
+          "body": "The 64×32 P5 panel is back on a Waveshare ESP32-S3 RGB Matrix board. It runs as its own surface, separate from the MatrixPortal hub75s, so it can play FastLED, the Patternflow bank or a sprite slideshow on its own. All the panels share one Patternflow bank.\n\nThe Waveshare has on-board mics, so it doubles as the audio sat. It runs a new analysis engine:\n\n- **Spectrum:** 512-point FFT, a noise gate, auto-ranging and 16 bands.\n- **Beat:** onset flux and kick detection.\n- **Tempo:** found by autocorrelation.\n\nThe beat now travels as an event: a kick counter and the age of the newest kick. Every board rebuilds the envelope from one shared header on its own clock. That way the 5 Hz dial and the 30 Hz Console start a kick within a few milliseconds of each other. Kicks under 333 ms apart are dropped everywhere, which caps flashes at three a second.\n\n> **Trap:** After the Console flash, the unflashed MatrixPortals and a switched-off bar never ACKed, and the Console's retries ate the airtime. The P5 got 1–2 packets a second, too few to lock its channel. Peers that stop ACKing now get at most 4 packets a second until they answer."
+        },
+        {
+          "date": "2026-12-04",
+          "title": "All 22 effects read the beat",
+          "tags": [
+            "fastled",
+            "audio",
+            "dial"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/noodle/media/full-rig-patterns.mp4",
+              "poster": "/buildlog/noodle/media/full-rig-patterns.jpg"
+            }
+          ],
+          "body": "Each FastLED effect now reacts to sound in its own way, instead of every effect getting the same generic brightness pump. A few examples:\n\n- **Ripple:** a kick throws a ring.\n- **Plasma and ZVortex:** zoom in on the kick.\n- **Scanline and Stripes:** move with the tempo.\n- **PS Impact:** a kick detonates the lowest falling meteor.\n- **Sonic Boom:** keeps firing bursts when the music goes quiet.\n\nHue moves slowly, while size and brightness react fast. Full-frame flashes happen only on beats. With the sound off, every effect renders bit-identically to before, and the parity gate checks that on every surface size.\n\nThe dial got three fixes along the way:\n\n- **Knob:** steps from the dial's own pick, so the next turn lands on the next pattern.\n- **Channel:** locks only on packets heard on that channel. It had locked onto channel 2.\n- **Reboot:** after a Console reboot the dial ignored every status packet until the count caught up, so its screen snapped back."
+        },
+        {
+          "date": "2026-11-29",
+          "title": "Pattern Portal: a pattern library and loadout builder on the Mac",
+          "tags": [
+            "companion-app",
+            "patternflow",
+            "fastled"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/noodle/media/pattern-portal.jpg",
+              "kind": "screenshot"
+            }
+          ],
+          "body": "Pattern Portal is a local web app on the Mac that holds every pattern the rig can play: the FastLED effects, the whole Patternflow community wall and the bank's own ports. That's 409 patterns as of today. The previews run the rig's own C++ compiled to WebAssembly, so the browser shows the same code the hub75 runs, at 64×128.\n\nThe device gets a **loadout** of up to 64 Patternflow patterns and 32 FastLED effects. The ship bar takes it from loadout to flash:\n\n- **Apply:** writes both pattern lists, regenerates the tables and runs the host render gate. If anything fails, it rolls back.\n- **Compile:** builds the dial, Console and hub75, plus the bar and audio sat when the FastLED list changes.\n- **Flash:** a USB flasher that reads each board's MAC and refuses to write to the wrong board.\n\nSwapping FastLED effects in and out meant giving each effect its own source file and generating the catalog from those files. All 22 effects render bit-identically to before, on every surface size. A board that gets a different list from the Console than its own shows magenta instead of the wrong pattern.\n\n> **Note:** Nothing has been flashed from it yet. The app has to prove itself before it touches firmware."
+        },
+        {
+          "date": "2026-09-23",
+          "title": "Six wall patterns + a list browser on the dial",
+          "tags": [
+            "patternflow",
+            "dial"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/noodle/media/dial-bank-list.jpg",
+              "kind": "render",
+              "caption": "The list, and the view after a tap launches it"
+            }
+          ],
+          "body": "Pulled six more patterns off the Patternflow wall: Fractal Storm, Branched Flow, Hypno Circles, Tri March, Vector Field Flow and Pattern 0522. Hypno Circles only exists as JavaScript, so that one is a hand port.\n\nThe importer had been seeing 44 of the wall's 194 patterns. The site caps a page at 44 whatever you ask for, and the loop read a short page as the end.\n\nThe bank is at 51 slots and still growing, which a grid on a round screen can't hold. The dial got a BANK mode instead: the knob scrolls a list, a tap launches, and once something is playing the knob does nothing. That also killed the old bug where a fast spin skipped patterns. Flashed the dial, Console and hub75, and the panel still lights with 14 KB more static RAM.\n\n> **Next:** the rotation playlist is a 64-bit mask, so 64 slots is the ceiling until the protocol changes."
+        },
+        {
+          "date": "2026-09-23",
+          "title": "Twisted Tunnel: a Bauhaus zoom, rebuilt",
+          "tags": [
+            "patterns",
+            "patternflow"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/noodle/media/twisted-tunnel.mp4",
+              "poster": "/buildlog/noodle/media/twisted-tunnel.jpg"
+            },
+            {
+              "src": "/buildlog/noodle/media/twisted-tunnel-knobs.jpg",
+              "kind": "render",
+              "caption": "Tilt 0, 0.25 and 0.5, then Color at 0.2 and 0.8"
+            }
+          ],
+          "body": "Started from a canvas sketch of Bauhaus rectangles zooming inward and ported it to the Patternflow bank as Nested Frames, bank 44. Named it Twisted Tunnel for the Patternflow wall.\n\nThe sketch claimed to loop seamlessly and didn't. Every five seconds each ring took on its neighbour's colour and shape. Keying every ring on its own index fixed it.\n\nThen it drifted a long way from the original:\n\n- **Tilt:** a twist keyed on ring size, so the frames form a spiral that turns as it falls.\n- **Colour:** the red, blue and yellow from the Mondrian pattern, with true black and white.\n- **Randomness:** each ring gets its own spacing, lean, shape and slow drift.\n- **Fills:** about one ring in five carries dots, a grid, stripes or a checker.\n\nI dropped the yellow square the sketch kept fixed at the centre. It looked weird sitting still while everything else moved.\n\n> **Trap:** one float for zoom depth loses most of each frame's step near its wrap at the lowest speed, and the zoom stutters. Split it into a whole part and a fraction."
+        },
+        {
+          "date": "2026-09-21",
+          "title": "README catches up with Noodle 2K",
+          "tags": [
+            "docs"
+          ],
+          "media": [],
+          "body": "The README still described NoodleLab: filaments, the ToF sensor, the icon and 12×8 sats, 16 effects, a hardcoded channel. All of that has been gone since the August rebuild, and CLAUDE.md was the only honest document in the repo.\n\nRewrote it around what's actually on the tray, with the three-name arc up front so the old photos and posts still make sense. Merged the Mondrian branch to main on the way past, and deleted four merged branches that had been sitting there since spring."
+        },
+        {
+          "date": "2026-09-17",
+          "title": "Mondrian, take two",
+          "tags": [
+            "patterns",
+            "patternflow"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/noodle/media/mondrian-colors.jpg",
+              "kind": "render",
+              "caption": "One layout at five settings of the Color knob"
+            }
+          ],
+          "body": "Reworked the motion. The old version slid one section out and back like a tray, and sometimes nothing actually changed on screen. Now every line moves at once while part of the grid rebuilds and a colour block slides to a new cell.\n\nThat turned up a bug where remixing the whole canvas skipped moving the lines at all.\n\nThe Color knob is one smooth sweep now, built on the spacing between Mondrian's own red, blue and yellow, with his palette sitting in the middle of the range.\n\nFlashed it to the rig and every colour was wrong. Took me a minute to notice the global palette tint was still switched on, quietly re-mapping a pattern that brings its own colours."
+        },
+        {
+          "date": "2026-09-16",
+          "title": "A Mondrian pattern for the Patternflow bank",
+          "tags": [
+            "patterns",
+            "patternflow"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/noodle/media/mondrian-compositions.jpg",
+              "kind": "render",
+              "caption": "Three compositions from one run"
+            }
+          ],
+          "body": "Wrote my first pattern from scratch for the Patternflow bank: a Mondrian grid that keeps rearranging itself.\n\nIt builds a layout by splitting the canvas in two, then splitting the pieces, which is roughly how the paintings are put together. Whatever it lands on is a valid composition rather than a scatter of rectangles.\n\nWorked it out in JavaScript first, in a small browser harness, then hand-ported it to C++ for the hub75. The two versions match pixel for pixel, which is the only reason I trust the port."
+        },
+        {
+          "date": "2026-09-07",
+          "title": "Landscape TFT + chrome refresh; the Patternflow bank",
+          "tags": [
+            "ui",
+            "patterns"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/noodle/media/kaleido-panels.mp4",
+              "poster": "/buildlog/noodle/media/noodle-2k-lit.jpg",
+              "caption": "Kaleidoscope on the 64×32 hub75 and the 16×16, the dial mirroring"
+            },
+            {
+              "src": "/buildlog/noodle/media/two-hub75.mp4",
+              "poster": "/buildlog/noodle/media/two-hub75.jpg",
+              "caption": "Second hub75 board up, both panels running"
+            },
+            {
+              "src": "/buildlog/noodle/media/tray-unlit.jpg"
+            }
+          ],
+          "body": "Recomposed the whole UI for a landscape 320×240 mount, because the ribbon was blocking the view in portrait: one-row header, framed menus, Live Control and Chladni both re-laid out. Landscape puts text beside its neighbours instead of into dead space, so every variable-length name now goes through a fitter before it's drawn.\n\nThe Patternflow bank landed the same week: JS shader-style patterns hand-ported to C++, running on all three boards. The red Qwiic button got demoted from \"previous pattern\" to a palette dice, because I never once used it as a back button. The dial already has back."
+        },
+        {
+          "date": "2026-08-29",
+          "title": "21 effects, a palette system, and 'Noodle 2K'",
+          "tags": [
+            "effects",
+            "palettes",
+            "milestone"
+          ],
+          "media": [],
+          "body": "A content wave, and a name.\n\nThe effect catalog went to 21 with a trimmed 2D particle engine and the WLED particle effects on top of it, plus a real 16-band GEQ analyzer. Then the palette system: one global palette every effect renders through, with host-parity tests proving palette 0 reproduces the old look exactly, and a picker on the dial.\n\nRebranded the rig Noodle 2K, with a new layered power-on intro to match. Also brought up a hub75 MatrixPortal satellite doing native 64×32, which is four times the pixels of anything else on the tray."
+        },
+        {
+          "date": "2026-08-18",
+          "title": "Killed a FeatherS3 with 48 pixels",
+          "tags": [
+            "hardware-lesson",
+            "power"
+          ],
+          "media": [],
+          "body": "Killed a FeatherS3. The 12×4's 5 V and ground were on the Feather's own pins, and 48 WS2812s at full brightness ask about 2.9 A from a rail good for roughly one. It browned out under bright frames for a while, then died, and wouldn't enumerate again even in ROM bootloader mode.\n\nThe wing is physically stuck on the Feather's rail, so that one is capped in software instead. Everything else draws from the PSU.\n\n> **Trap:** `FastLED.setMaxPowerInVoltsAndMilliamps()` will not save you here. It applies one global budget and has no idea two strips sit on different supplies, so it looks like protection and isn't."
+        },
+        {
+          "date": "2026-08-16",
+          "title": "The big rebuild — bare MCU, Chladni, cyberpunk chrome",
+          "tags": [
+            "rebuild",
+            "ui"
+          ],
+          "media": [],
+          "body": "Stripped the rig to a bare MCU and brought it back subsystem by subsystem. Things that did not come back: the icon sat, and later the 8×12, with the 16×16 moving onto a console pin instead.\n\nWhat changed on the way:\n\n- **SparkFun inputs** onto their own I2C bus, because the CAP1203 was picking up EMI from the Adafruit bus and reporting touches nobody made\n- **Screensaver** replaced with a live Chladni resonant-plate visualiser\n- **UI** redone on an anti-aliased chrome kit, which finally killed the flicker\n\nA rebuild is the only time you get to un-choose things. I took it."
+        },
+        {
+          "date": "2026-06-13",
+          "title": "Portability pass + matrix sat moves to an S3",
+          "tags": [
+            "firmware",
+            "portability"
+          ],
+          "media": [],
+          "body": "Portability pass. Every board's `platformio.ini` now pins the pioarduino platform by URL, so a build on a new machine produces the same firmware as the old one instead of whatever the toolchain drifted to.\n\nThe 12×8 matrix satellite moved to a dual-core ESP32-S3 SuperMini for the better radio, and the 16×16 got a baked Pac-Chase animation as its own source."
+        },
+        {
+          "date": "2026-05-27",
+          "title": "Disco-ball satellite — and a nasty ground-noise lesson",
+          "tags": [
+            "satellites",
+            "disco",
+            "hardware-lesson"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/noodle/media/disco-skull.jpg"
+            }
+          ],
+          "body": "Added a motorized disco ball as its own satellite: stepper, spot LED, OLED, and a dedicated live target on the console.\n\nThe first version ran the stepper off main power and made the ground filthy. Noise bled through the whole Noodle, and it read like a data problem until I looked at what I'd just plugged in. Its own supply fixed it.\n\n> **Trap:** a motor and your logic on one ground rail. Classic, and I still walked into it."
+        },
+        {
+          "date": "2026-05-16",
+          "title": "ESP-NOW only, plus a screen-capture path",
+          "tags": [
+            "esp-now",
+            "streaming"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/noodle/media/lit-desk.jpg"
+            }
+          ],
+          "body": "Dropped WiFi association altogether. The Console brings the radio up for ESP-NOW and never joins an access point, which means no router, no DHCP lease, and nothing to go stale between sessions.\n\nStarted the screen-share path as well, browser to ingest to matrix, with a LittleFS clip store behind it, so I can push real captured pixels at the 16×16 instead of only generated effects."
+        },
+        {
+          "date": "2026-05-09",
+          "title": "Dial remote, sprite overlays, playlists",
+          "tags": [
+            "dial",
+            "ui"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/noodle/media/hex-orb.jpg"
+            }
+          ],
+          "body": "The dial sat became the remote: a live preview canvas, Qwiic forward and back buttons for the pattern stack, and curated playlists.\n\nAdded a composite overlay source too, a 16×16 pattern with a centred 8×8 icon on top, palette index 0 transparent so the pattern shows through the sprite.\n\nCut the dead DDP path out entirely while I was in there."
+        },
+        {
+          "date": "2026-05-05",
+          "title": "The fleet takes shape — bar, 8×8, 16×16 satellites",
+          "tags": [
+            "esp-now",
+            "satellites"
+          ],
+          "media": [],
+          "body": "Built out the pixel satellites: a 1×30 bar, an 8×8 icon panel, a 16×16 matrix. Each one is its own board rendering locally, fed by a shared wire format (v5) that carries effect state rather than pixels.\n\nThat distinction matters. Sending state means a satellite keeps animating at its own frame rate even when a packet goes missing."
+        },
+        {
+          "date": "2026-04-29",
+          "title": "Audio satellite — first ESP-NOW peer, beat detection",
+          "tags": [
+            "esp-now",
+            "audio",
+            "satellites"
+          ],
+          "media": [],
+          "body": "The first satellite: a separate board with a mic, running spectral-flux beat detection with a bass lean, broadcasting audio features over peered ESP-NOW.\n\nEvery effect on every board reads the same bass, mid, treble and beat, so the whole rig moves on the same downbeat instead of each surface guessing on its own."
+        },
+        {
+          "date": "2026-04-19",
+          "title": "Three encoders, per-target ownership, Source Map",
+          "tags": [
+            "controls",
+            "ui"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/noodle/media/neoslider-sweep.mp4",
+              "poster": "/buildlog/noodle/media/neoslider-sweep.jpg"
+            }
+          ],
+          "body": "Three NeoPixel rotary encoders, each owning a slot on whatever target is live. Slots are assigned by I2C address, highest address takes slot 0, so the wiring order decides the layout and nothing has to be configured.\n\nAdded a Source Map for assigning a source per surface, and retired Pixelblaze in favour of the native engine. Running two effect engines was one more than the rig needed."
+        },
+        {
+          "date": "2026-04-15",
+          "title": "Descriptor-table effect engine + the FeatherWing",
+          "tags": [
+            "led",
+            "effects"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/noodle/media/hero.jpg"
+            }
+          ],
+          "body": "Stood up the real effects engine: a descriptor table with 10 effects to start, so adding one is a function and a row rather than a new branch in the render loop.\n\nA 4×8 NeoPixel FeatherWing went on mirroring the matrix, and the filaments got a TPS61169 driver with gamma correction so a dim setting actually looks dim."
+        },
+        {
+          "date": "2026-04-12",
+          "title": "Ran out of pins — going distributed",
+          "tags": [
+            "milestone",
+            "esp-now"
+          ],
+          "media": [],
+          "body": "Added an external 8×8 and ran out of pins. Between the TFT, two I2C buses, the local matrix, the wing and the filament lanes, the FeatherS3 had nothing usable left.\n\nThe fix could have been a bigger chip or an expander. Instead every LED surface becomes its own ESP-NOW satellite, with its own board and its own render loop, taking effect state over the air.\n\n> **Lesson:** when you're out of pins, stop counting pins. The system scales by adding boards now, and I've never hit the wall again."
+        },
+        {
+          "date": "2026-04-11",
+          "title": "Filaments breathing, fiber optics, live Pixelblaze",
+          "tags": [
+            "led",
+            "filaments"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/noodle/media/fiber.jpg"
+            }
+          ],
+          "body": "PCA9685 filaments breathing on a sine offset, a Pixelblaze websocket path for browsing and streaming patterns live, and the `patterns/` scaffolding underneath.\n\nFirst evening the thing looked less like a prototype and more like an instrument."
+        },
+        {
+          "date": "2026-04-06",
+          "title": "Dual-core FreeRTOS — network off the render path",
+          "tags": [
+            "firmware",
+            "freertos"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/noodle/media/feathers3-rig.jpg"
+            }
+          ],
+          "body": "Split the firmware into four FreeRTOS tasks across both cores, with the network moved to core 0 so the radio and the LED render stop fighting over the same core.\n\nEvery piece of hardware gets exactly one owner task. That rule has survived every rebuild since, and it's the reason a WiFi hiccup doesn't stutter an animation."
+        },
+        {
+          "date": "2026-04-05",
+          "title": "Noodle 2.0 — core up and running in a day",
+          "tags": [
+            "milestone",
+            "bring-up"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/noodle/media/icon-slideshow.mp4",
+              "poster": "/buildlog/noodle/media/icon-slideshow.jpg"
+            }
+          ],
+          "body": "Rebuilt onto a FeatherS3, and got further in one sitting than the breadboard managed in a week:\n\n- display, encoder and buttons alive\n- a sensor dashboard for distance, light and the onboard NeoPixel\n- WLED control\n- a direct 4×12 matrix running an 8×8 icon slideshow\n\nSolderless modules on one cable is the whole reason. Nothing came loose all day."
+        },
+        {
+          "date": "2026-03-25",
+          "title": "Noodle 1 — the breadboard prototype that didn't scale",
+          "tags": [
+            "prototype",
+            "breadboard"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/noodle/media/noodlez-lab-proximity.mp4",
+              "poster": "/buildlog/noodle/media/noodlez-lab-proximity.jpg"
+            }
+          ],
+          "body": "First pass at the idea: one controller driving a row of LED grids and filaments, built on a breadboard with a rat's nest of jumpers behind it.\n\nIt worked, barely. Every new surface meant more wires and more flakiness, and I could see the ceiling from where I was standing. Tore it down and went looking for a sturdier way to prototype, which turned out to be Adafruit's STEMMA QT modules."
+        }
+      ]
+    },
+    {
       "slug": "radar",
       "title": "tinyradar",
       "status": "shipped",
@@ -2366,467 +2859,6 @@
       ]
     },
     {
-      "slug": "noodle",
-      "title": "Noodle 2K",
-      "status": "active",
-      "kind": "hardware",
-      "summary": "A one-tray LED instrument: an ESP32-S3 console driving a wireless fleet of panels, a disco ball and a dial remote.",
-      "stack": [
-        "ESP32-S3",
-        "ESP32-C3",
-        "ESP-NOW",
-        "FastLED",
-        "FreeRTOS",
-        "MatrixPortal S3",
-        "Protomatter",
-        "PlatformIO"
-      ],
-      "tags": [
-        "led",
-        "esp-now",
-        "firmware",
-        "distributed"
-      ],
-      "rung": "light → solder",
-      "facts": {
-        "satellites": "6",
-        "effects": "22",
-        "palettes": "23"
-      },
-      "repo": "kpow/noodlez-v2",
-      "hero": "/buildlog/noodle/media/noodle-2k-hero.jpg",
-      "heroVideo": "/buildlog/noodle/media/noodle-2k-hero.mp4",
-      "links": [
-        {
-          "label": "repo",
-          "url": "https://github.com/kpow/noodlez-v2"
-        }
-      ],
-      "started": "2026-03-23",
-      "body": "A modular LED light instrument that turned into a distributed system, then got\npulled back together onto one tray. It's had three names along the way.\n\n## Noodle → NoodleLab → Noodle 2K\n\n**Noodle** (March 2026) was a breadboard: one controller, a few LED grids and\nfilaments, and a rat's nest of jumpers. It worked, barely, and every new surface\nmeant more wires.\n\n**NoodleLab** (April–July) rebuilt it on an Adafruit FeatherS3 with STEMMA-QT\nparts. When an external 8×8 hit the GPIO wall, every LED surface became its own\nESP32-C3 satellite over ESP-NOW: an audio sat, a 1×30 bar, 8×8, 16×16 and 12×8\nmatrices, a motorized disco ball and a haptic dial remote. It scaled by adding\nboards, not pins.\n\n**Noodle 2K** (from August 29) came out of a strip-to-bare-MCU rebuild. The\nfilaments and the PCA9685 went for good, the 16×16 moved onto a console pin, the\nicon and 12×8 sats were retired, and everything moved onto one tray behind silver\ndiffusers. It's LEDs only now.\n\n## What's running now\n\nThe **console** is still the FeatherS3, now with a 2.4\" ST7789 mounted landscape\nfor a 320×240 UI and a Chladni resonant-plate visualizer as the screensaver. It\ndrives a 12×4 matrix, a 4×8 FeatherWing and the 16×16 directly. It never joins\nWiFi: it scans channels 1, 6 and 11 at boot and runs ESP-NOW on the quietest.\n\nOver ESP-NOW:\n\n- a **1×30 RGBW bar** arc\n- an **audio sat** with an INMP441 mic, broadcasting bass, mid, treble and beat so\n  the whole fleet reacts together\n- the **disco ball**: stepper, spot LED and OLED, on its own supply\n- the **dial**, a round 1.8\" knob with touch and haptics that mirrors the\n  console's state\n- two **HUB75 panels** on MatrixPortal S3 boards, a 64×32 and a 128×64, fed the\n  same packets side by side until one is retired\n\n**Palettes** are now one shared set for the whole Noodle family (vizSpot and vizMac use it too), with a lab editor. A LIVE slot generates palettes that morph in, carried over the wire as protocol v12.\n\n**22 effects**, including a trimmed port of WLED's 2D particle system and a\n16-band GEQ, all render through **23 palettes**. The hub75 panels also run the\n**Patternflow bank**: JavaScript patterns hand-ported to C++, plus my own Mondrian.\n\n**Controls:** three NeoPixel encoders, a NeoSlider, capacitive touch pads that pick\nthe target (matrix, disco or Patternflow), a nav encoder, and two Qwiic buttons.\nGreen steps patterns; red rolls a random palette.\n\n## Why it's built this way\n\nThe distributed architecture wasn't a flourish — it was running out of GPIO and\nrefusing to stop adding panels. Moving each surface to its own wireless board\nmeans the system scales by adding *boards*, not pins.",
-      "stats": {
-        "entries": 23,
-        "photos": 18,
-        "daysActive": 252,
-        "firstEntry": "2026-03-25",
-        "lastEntry": "2026-11-29"
-      },
-      "git": null,
-      "picturesOverTime": [
-        {
-          "date": "2026-03-25",
-          "src": "/buildlog/noodle/media/noodlez-lab-proximity.mp4",
-          "poster": "/buildlog/noodle/media/noodlez-lab-proximity.jpg"
-        },
-        {
-          "date": "2026-04-05",
-          "src": "/buildlog/noodle/media/icon-slideshow.mp4",
-          "poster": "/buildlog/noodle/media/icon-slideshow.jpg"
-        },
-        {
-          "date": "2026-04-06",
-          "src": "/buildlog/noodle/media/feathers3-rig.jpg"
-        },
-        {
-          "date": "2026-04-11",
-          "src": "/buildlog/noodle/media/fiber.jpg"
-        },
-        {
-          "date": "2026-04-15",
-          "src": "/buildlog/noodle/media/hero.jpg"
-        },
-        {
-          "date": "2026-04-19",
-          "src": "/buildlog/noodle/media/neoslider-sweep.mp4",
-          "poster": "/buildlog/noodle/media/neoslider-sweep.jpg"
-        },
-        {
-          "date": "2026-05-09",
-          "src": "/buildlog/noodle/media/hex-orb.jpg"
-        },
-        {
-          "date": "2026-05-16",
-          "src": "/buildlog/noodle/media/lit-desk.jpg"
-        },
-        {
-          "date": "2026-05-27",
-          "src": "/buildlog/noodle/media/disco-skull.jpg"
-        },
-        {
-          "date": "2026-09-07",
-          "src": "/buildlog/noodle/media/kaleido-panels.mp4",
-          "poster": "/buildlog/noodle/media/noodle-2k-lit.jpg",
-          "caption": "Kaleidoscope on the 64×32 hub75 and the 16×16, the dial mirroring"
-        },
-        {
-          "date": "2026-09-07",
-          "src": "/buildlog/noodle/media/two-hub75.mp4",
-          "poster": "/buildlog/noodle/media/two-hub75.jpg",
-          "caption": "Second hub75 board up, both panels running"
-        },
-        {
-          "date": "2026-09-07",
-          "src": "/buildlog/noodle/media/tray-unlit.jpg"
-        },
-        {
-          "date": "2026-09-16",
-          "src": "/buildlog/noodle/media/mondrian-compositions.jpg",
-          "kind": "render",
-          "caption": "Three compositions from one run"
-        },
-        {
-          "date": "2026-09-17",
-          "src": "/buildlog/noodle/media/mondrian-colors.jpg",
-          "kind": "render",
-          "caption": "One layout at five settings of the Color knob"
-        },
-        {
-          "date": "2026-09-23",
-          "src": "/buildlog/noodle/media/dial-bank-list.jpg",
-          "kind": "render",
-          "caption": "The list, and the view after a tap launches it"
-        },
-        {
-          "date": "2026-09-23",
-          "src": "/buildlog/noodle/media/twisted-tunnel.mp4",
-          "poster": "/buildlog/noodle/media/twisted-tunnel.jpg"
-        },
-        {
-          "date": "2026-09-23",
-          "src": "/buildlog/noodle/media/twisted-tunnel-knobs.jpg",
-          "kind": "render",
-          "caption": "Tilt 0, 0.25 and 0.5, then Color at 0.2 and 0.8"
-        },
-        {
-          "date": "2026-11-29",
-          "src": "/buildlog/noodle/media/pattern-portal.jpg",
-          "kind": "screenshot"
-        }
-      ],
-      "lastEntry": "2026-11-29",
-      "entries": [
-        {
-          "date": "2026-11-29",
-          "title": "Pattern Portal: a pattern library and loadout builder on the Mac",
-          "tags": [
-            "companion-app",
-            "patternflow",
-            "fastled"
-          ],
-          "media": [
-            {
-              "src": "/buildlog/noodle/media/pattern-portal.jpg",
-              "kind": "screenshot"
-            }
-          ],
-          "body": "Pattern Portal is a local web app on the Mac that holds every pattern the rig can play: the FastLED effects, the whole Patternflow community wall and the bank's own ports. That's 409 patterns as of today. The previews run the rig's own C++ compiled to WebAssembly, so the browser shows the same code the hub75 runs, at 64×128.\n\nThe device gets a **loadout** of up to 64 Patternflow patterns and 32 FastLED effects. The ship bar takes it from loadout to flash:\n\n- **Apply:** writes both pattern lists, regenerates the tables and runs the host render gate. If anything fails, it rolls back.\n- **Compile:** builds the dial, Console and hub75, plus the bar and audio sat when the FastLED list changes.\n- **Flash:** a USB flasher that reads each board's MAC and refuses to write to the wrong board.\n\nSwapping FastLED effects in and out meant giving each effect its own source file and generating the catalog from those files. All 22 effects render bit-identically to before, on every surface size. A board that gets a different list from the Console than its own shows magenta instead of the wrong pattern.\n\n> **Note:** Nothing has been flashed from it yet. The app has to prove itself before it touches firmware."
-        },
-        {
-          "date": "2026-09-23",
-          "title": "Six wall patterns + a list browser on the dial",
-          "tags": [
-            "patternflow",
-            "dial"
-          ],
-          "media": [
-            {
-              "src": "/buildlog/noodle/media/dial-bank-list.jpg",
-              "kind": "render",
-              "caption": "The list, and the view after a tap launches it"
-            }
-          ],
-          "body": "Pulled six more patterns off the Patternflow wall: Fractal Storm, Branched Flow, Hypno Circles, Tri March, Vector Field Flow and Pattern 0522. Hypno Circles only exists as JavaScript, so that one is a hand port.\n\nThe importer had been seeing 44 of the wall's 194 patterns. The site caps a page at 44 whatever you ask for, and the loop read a short page as the end.\n\nThe bank is at 51 slots and still growing, which a grid on a round screen can't hold. The dial got a BANK mode instead: the knob scrolls a list, a tap launches, and once something is playing the knob does nothing. That also killed the old bug where a fast spin skipped patterns. Flashed the dial, Console and hub75, and the panel still lights with 14 KB more static RAM.\n\n> **Next:** the rotation playlist is a 64-bit mask, so 64 slots is the ceiling until the protocol changes."
-        },
-        {
-          "date": "2026-09-23",
-          "title": "Twisted Tunnel: a Bauhaus zoom, rebuilt",
-          "tags": [
-            "patterns",
-            "patternflow"
-          ],
-          "media": [
-            {
-              "src": "/buildlog/noodle/media/twisted-tunnel.mp4",
-              "poster": "/buildlog/noodle/media/twisted-tunnel.jpg"
-            },
-            {
-              "src": "/buildlog/noodle/media/twisted-tunnel-knobs.jpg",
-              "kind": "render",
-              "caption": "Tilt 0, 0.25 and 0.5, then Color at 0.2 and 0.8"
-            }
-          ],
-          "body": "Started from a canvas sketch of Bauhaus rectangles zooming inward and ported it to the Patternflow bank as Nested Frames, bank 44. Named it Twisted Tunnel for the Patternflow wall.\n\nThe sketch claimed to loop seamlessly and didn't. Every five seconds each ring took on its neighbour's colour and shape. Keying every ring on its own index fixed it.\n\nThen it drifted a long way from the original:\n\n- **Tilt:** a twist keyed on ring size, so the frames form a spiral that turns as it falls.\n- **Colour:** the red, blue and yellow from the Mondrian pattern, with true black and white.\n- **Randomness:** each ring gets its own spacing, lean, shape and slow drift.\n- **Fills:** about one ring in five carries dots, a grid, stripes or a checker.\n\nI dropped the yellow square the sketch kept fixed at the centre. It looked weird sitting still while everything else moved.\n\n> **Trap:** one float for zoom depth loses most of each frame's step near its wrap at the lowest speed, and the zoom stutters. Split it into a whole part and a fraction."
-        },
-        {
-          "date": "2026-09-21",
-          "title": "README catches up with Noodle 2K",
-          "tags": [
-            "docs"
-          ],
-          "media": [],
-          "body": "The README still described NoodleLab: filaments, the ToF sensor, the icon and 12×8 sats, 16 effects, a hardcoded channel. All of that has been gone since the August rebuild, and CLAUDE.md was the only honest document in the repo.\n\nRewrote it around what's actually on the tray, with the three-name arc up front so the old photos and posts still make sense. Merged the Mondrian branch to main on the way past, and deleted four merged branches that had been sitting there since spring."
-        },
-        {
-          "date": "2026-09-17",
-          "title": "Mondrian, take two",
-          "tags": [
-            "patterns",
-            "patternflow"
-          ],
-          "media": [
-            {
-              "src": "/buildlog/noodle/media/mondrian-colors.jpg",
-              "kind": "render",
-              "caption": "One layout at five settings of the Color knob"
-            }
-          ],
-          "body": "Reworked the motion. The old version slid one section out and back like a tray, and sometimes nothing actually changed on screen. Now every line moves at once while part of the grid rebuilds and a colour block slides to a new cell.\n\nThat turned up a bug where remixing the whole canvas skipped moving the lines at all.\n\nThe Color knob is one smooth sweep now, built on the spacing between Mondrian's own red, blue and yellow, with his palette sitting in the middle of the range.\n\nFlashed it to the rig and every colour was wrong. Took me a minute to notice the global palette tint was still switched on, quietly re-mapping a pattern that brings its own colours."
-        },
-        {
-          "date": "2026-09-16",
-          "title": "A Mondrian pattern for the Patternflow bank",
-          "tags": [
-            "patterns",
-            "patternflow"
-          ],
-          "media": [
-            {
-              "src": "/buildlog/noodle/media/mondrian-compositions.jpg",
-              "kind": "render",
-              "caption": "Three compositions from one run"
-            }
-          ],
-          "body": "Wrote my first pattern from scratch for the Patternflow bank: a Mondrian grid that keeps rearranging itself.\n\nIt builds a layout by splitting the canvas in two, then splitting the pieces, which is roughly how the paintings are put together. Whatever it lands on is a valid composition rather than a scatter of rectangles.\n\nWorked it out in JavaScript first, in a small browser harness, then hand-ported it to C++ for the hub75. The two versions match pixel for pixel, which is the only reason I trust the port."
-        },
-        {
-          "date": "2026-09-07",
-          "title": "Landscape TFT + chrome refresh; the Patternflow bank",
-          "tags": [
-            "ui",
-            "patterns"
-          ],
-          "media": [
-            {
-              "src": "/buildlog/noodle/media/kaleido-panels.mp4",
-              "poster": "/buildlog/noodle/media/noodle-2k-lit.jpg",
-              "caption": "Kaleidoscope on the 64×32 hub75 and the 16×16, the dial mirroring"
-            },
-            {
-              "src": "/buildlog/noodle/media/two-hub75.mp4",
-              "poster": "/buildlog/noodle/media/two-hub75.jpg",
-              "caption": "Second hub75 board up, both panels running"
-            },
-            {
-              "src": "/buildlog/noodle/media/tray-unlit.jpg"
-            }
-          ],
-          "body": "Recomposed the whole UI for a landscape 320×240 mount, because the ribbon was blocking the view in portrait: one-row header, framed menus, Live Control and Chladni both re-laid out. Landscape puts text beside its neighbours instead of into dead space, so every variable-length name now goes through a fitter before it's drawn.\n\nThe Patternflow bank landed the same week: JS shader-style patterns hand-ported to C++, running on all three boards. The red Qwiic button got demoted from \"previous pattern\" to a palette dice, because I never once used it as a back button. The dial already has back."
-        },
-        {
-          "date": "2026-08-29",
-          "title": "21 effects, a palette system, and 'Noodle 2K'",
-          "tags": [
-            "effects",
-            "palettes",
-            "milestone"
-          ],
-          "media": [],
-          "body": "A content wave, and a name.\n\nThe effect catalog went to 21 with a trimmed 2D particle engine and the WLED particle effects on top of it, plus a real 16-band GEQ analyzer. Then the palette system: one global palette every effect renders through, with host-parity tests proving palette 0 reproduces the old look exactly, and a picker on the dial.\n\nRebranded the rig Noodle 2K, with a new layered power-on intro to match. Also brought up a hub75 MatrixPortal satellite doing native 64×32, which is four times the pixels of anything else on the tray."
-        },
-        {
-          "date": "2026-08-18",
-          "title": "Killed a FeatherS3 with 48 pixels",
-          "tags": [
-            "hardware-lesson",
-            "power"
-          ],
-          "media": [],
-          "body": "Killed a FeatherS3. The 12×4's 5 V and ground were on the Feather's own pins, and 48 WS2812s at full brightness ask about 2.9 A from a rail good for roughly one. It browned out under bright frames for a while, then died, and wouldn't enumerate again even in ROM bootloader mode.\n\nThe wing is physically stuck on the Feather's rail, so that one is capped in software instead. Everything else draws from the PSU.\n\n> **Trap:** `FastLED.setMaxPowerInVoltsAndMilliamps()` will not save you here. It applies one global budget and has no idea two strips sit on different supplies, so it looks like protection and isn't."
-        },
-        {
-          "date": "2026-08-16",
-          "title": "The big rebuild — bare MCU, Chladni, cyberpunk chrome",
-          "tags": [
-            "rebuild",
-            "ui"
-          ],
-          "media": [],
-          "body": "Stripped the rig to a bare MCU and brought it back subsystem by subsystem. Things that did not come back: the icon sat, and later the 8×12, with the 16×16 moving onto a console pin instead.\n\nWhat changed on the way:\n\n- **SparkFun inputs** onto their own I2C bus, because the CAP1203 was picking up EMI from the Adafruit bus and reporting touches nobody made\n- **Screensaver** replaced with a live Chladni resonant-plate visualiser\n- **UI** redone on an anti-aliased chrome kit, which finally killed the flicker\n\nA rebuild is the only time you get to un-choose things. I took it."
-        },
-        {
-          "date": "2026-06-13",
-          "title": "Portability pass + matrix sat moves to an S3",
-          "tags": [
-            "firmware",
-            "portability"
-          ],
-          "media": [],
-          "body": "Portability pass. Every board's `platformio.ini` now pins the pioarduino platform by URL, so a build on a new machine produces the same firmware as the old one instead of whatever the toolchain drifted to.\n\nThe 12×8 matrix satellite moved to a dual-core ESP32-S3 SuperMini for the better radio, and the 16×16 got a baked Pac-Chase animation as its own source."
-        },
-        {
-          "date": "2026-05-27",
-          "title": "Disco-ball satellite — and a nasty ground-noise lesson",
-          "tags": [
-            "satellites",
-            "disco",
-            "hardware-lesson"
-          ],
-          "media": [
-            {
-              "src": "/buildlog/noodle/media/disco-skull.jpg"
-            }
-          ],
-          "body": "Added a motorized disco ball as its own satellite: stepper, spot LED, OLED, and a dedicated live target on the console.\n\nThe first version ran the stepper off main power and made the ground filthy. Noise bled through the whole Noodle, and it read like a data problem until I looked at what I'd just plugged in. Its own supply fixed it.\n\n> **Trap:** a motor and your logic on one ground rail. Classic, and I still walked into it."
-        },
-        {
-          "date": "2026-05-16",
-          "title": "ESP-NOW only, plus a screen-capture path",
-          "tags": [
-            "esp-now",
-            "streaming"
-          ],
-          "media": [
-            {
-              "src": "/buildlog/noodle/media/lit-desk.jpg"
-            }
-          ],
-          "body": "Dropped WiFi association altogether. The Console brings the radio up for ESP-NOW and never joins an access point, which means no router, no DHCP lease, and nothing to go stale between sessions.\n\nStarted the screen-share path as well, browser to ingest to matrix, with a LittleFS clip store behind it, so I can push real captured pixels at the 16×16 instead of only generated effects."
-        },
-        {
-          "date": "2026-05-09",
-          "title": "Dial remote, sprite overlays, playlists",
-          "tags": [
-            "dial",
-            "ui"
-          ],
-          "media": [
-            {
-              "src": "/buildlog/noodle/media/hex-orb.jpg"
-            }
-          ],
-          "body": "The dial sat became the remote: a live preview canvas, Qwiic forward and back buttons for the pattern stack, and curated playlists.\n\nAdded a composite overlay source too, a 16×16 pattern with a centred 8×8 icon on top, palette index 0 transparent so the pattern shows through the sprite.\n\nCut the dead DDP path out entirely while I was in there."
-        },
-        {
-          "date": "2026-05-05",
-          "title": "The fleet takes shape — bar, 8×8, 16×16 satellites",
-          "tags": [
-            "esp-now",
-            "satellites"
-          ],
-          "media": [],
-          "body": "Built out the pixel satellites: a 1×30 bar, an 8×8 icon panel, a 16×16 matrix. Each one is its own board rendering locally, fed by a shared wire format (v5) that carries effect state rather than pixels.\n\nThat distinction matters. Sending state means a satellite keeps animating at its own frame rate even when a packet goes missing."
-        },
-        {
-          "date": "2026-04-29",
-          "title": "Audio satellite — first ESP-NOW peer, beat detection",
-          "tags": [
-            "esp-now",
-            "audio",
-            "satellites"
-          ],
-          "media": [],
-          "body": "The first satellite: a separate board with a mic, running spectral-flux beat detection with a bass lean, broadcasting audio features over peered ESP-NOW.\n\nEvery effect on every board reads the same bass, mid, treble and beat, so the whole rig moves on the same downbeat instead of each surface guessing on its own."
-        },
-        {
-          "date": "2026-04-19",
-          "title": "Three encoders, per-target ownership, Source Map",
-          "tags": [
-            "controls",
-            "ui"
-          ],
-          "media": [
-            {
-              "src": "/buildlog/noodle/media/neoslider-sweep.mp4",
-              "poster": "/buildlog/noodle/media/neoslider-sweep.jpg"
-            }
-          ],
-          "body": "Three NeoPixel rotary encoders, each owning a slot on whatever target is live. Slots are assigned by I2C address, highest address takes slot 0, so the wiring order decides the layout and nothing has to be configured.\n\nAdded a Source Map for assigning a source per surface, and retired Pixelblaze in favour of the native engine. Running two effect engines was one more than the rig needed."
-        },
-        {
-          "date": "2026-04-15",
-          "title": "Descriptor-table effect engine + the FeatherWing",
-          "tags": [
-            "led",
-            "effects"
-          ],
-          "media": [
-            {
-              "src": "/buildlog/noodle/media/hero.jpg"
-            }
-          ],
-          "body": "Stood up the real effects engine: a descriptor table with 10 effects to start, so adding one is a function and a row rather than a new branch in the render loop.\n\nA 4×8 NeoPixel FeatherWing went on mirroring the matrix, and the filaments got a TPS61169 driver with gamma correction so a dim setting actually looks dim."
-        },
-        {
-          "date": "2026-04-12",
-          "title": "Ran out of pins — going distributed",
-          "tags": [
-            "milestone",
-            "esp-now"
-          ],
-          "media": [],
-          "body": "Added an external 8×8 and ran out of pins. Between the TFT, two I2C buses, the local matrix, the wing and the filament lanes, the FeatherS3 had nothing usable left.\n\nThe fix could have been a bigger chip or an expander. Instead every LED surface becomes its own ESP-NOW satellite, with its own board and its own render loop, taking effect state over the air.\n\n> **Lesson:** when you're out of pins, stop counting pins. The system scales by adding boards now, and I've never hit the wall again."
-        },
-        {
-          "date": "2026-04-11",
-          "title": "Filaments breathing, fiber optics, live Pixelblaze",
-          "tags": [
-            "led",
-            "filaments"
-          ],
-          "media": [
-            {
-              "src": "/buildlog/noodle/media/fiber.jpg"
-            }
-          ],
-          "body": "PCA9685 filaments breathing on a sine offset, a Pixelblaze websocket path for browsing and streaming patterns live, and the `patterns/` scaffolding underneath.\n\nFirst evening the thing looked less like a prototype and more like an instrument."
-        },
-        {
-          "date": "2026-04-06",
-          "title": "Dual-core FreeRTOS — network off the render path",
-          "tags": [
-            "firmware",
-            "freertos"
-          ],
-          "media": [
-            {
-              "src": "/buildlog/noodle/media/feathers3-rig.jpg"
-            }
-          ],
-          "body": "Split the firmware into four FreeRTOS tasks across both cores, with the network moved to core 0 so the radio and the LED render stop fighting over the same core.\n\nEvery piece of hardware gets exactly one owner task. That rule has survived every rebuild since, and it's the reason a WiFi hiccup doesn't stutter an animation."
-        },
-        {
-          "date": "2026-04-05",
-          "title": "Noodle 2.0 — core up and running in a day",
-          "tags": [
-            "milestone",
-            "bring-up"
-          ],
-          "media": [
-            {
-              "src": "/buildlog/noodle/media/icon-slideshow.mp4",
-              "poster": "/buildlog/noodle/media/icon-slideshow.jpg"
-            }
-          ],
-          "body": "Rebuilt onto a FeatherS3, and got further in one sitting than the breadboard managed in a week:\n\n- display, encoder and buttons alive\n- a sensor dashboard for distance, light and the onboard NeoPixel\n- WLED control\n- a direct 4×12 matrix running an 8×8 icon slideshow\n\nSolderless modules on one cable is the whole reason. Nothing came loose all day."
-        },
-        {
-          "date": "2026-03-25",
-          "title": "Noodle 1 — the breadboard prototype that didn't scale",
-          "tags": [
-            "prototype",
-            "breadboard"
-          ],
-          "media": [
-            {
-              "src": "/buildlog/noodle/media/noodlez-lab-proximity.mp4",
-              "poster": "/buildlog/noodle/media/noodlez-lab-proximity.jpg"
-            }
-          ],
-          "body": "First pass at the idea: one controller driving a row of LED grids and filaments, built on a breadboard with a rat's nest of jumpers behind it.\n\nIt worked, barely. Every new surface meant more wires and more flakiness, and I could see the ceiling from where I was standing. Tore it down and went looking for a sturdier way to prototype, which turned out to be Adafruit's STEMMA QT modules."
-        }
-      ]
-    },
-    {
       "slug": "kfun",
       "title": "kFun",
       "status": "active",
@@ -5059,6 +5091,37 @@
   ],
   "recent": [
     {
+      "build": "noodle",
+      "buildTitle": "Noodle 2K",
+      "date": "2026-12-04",
+      "title": "Waveshare P5 is back, and it listens",
+      "tags": [
+        "hub75",
+        "audio",
+        "satellites"
+      ],
+      "media": [],
+      "body": "The 64×32 P5 panel is back on a Waveshare ESP32-S3 RGB Matrix board. It runs as its own surface, separate from the MatrixPortal hub75s, so it can play FastLED, the Patternflow bank or a sprite slideshow on its own. All the panels share one Patternflow bank.\n\nThe Waveshare has on-board mics, so it doubles as the audio sat. It runs a new analysis engine:\n\n- **Spectrum:** 512-point FFT, a noise gate, auto-ranging and 16 bands.\n- **Beat:** onset flux and kick detection.\n- **Tempo:** found by autocorrelation.\n\nThe beat now travels as an event: a kick counter and the age of the newest kick. Every board rebuilds the envelope from one shared header on its own clock. That way the 5 Hz dial and the 30 Hz Console start a kick within a few milliseconds of each other. Kicks under 333 ms apart are dropped everywhere, which caps flashes at three a second.\n\n> **Trap:** After the Console flash, the unflashed MatrixPortals and a switched-off bar never ACKed, and the Console's retries ate the airtime. The P5 got 1–2 packets a second, too few to lock its channel. Peers that stop ACKing now get at most 4 packets a second until they answer."
+    },
+    {
+      "build": "noodle",
+      "buildTitle": "Noodle 2K",
+      "date": "2026-12-04",
+      "title": "All 22 effects read the beat",
+      "tags": [
+        "fastled",
+        "audio",
+        "dial"
+      ],
+      "media": [
+        {
+          "src": "/buildlog/noodle/media/full-rig-patterns.mp4",
+          "poster": "/buildlog/noodle/media/full-rig-patterns.jpg"
+        }
+      ],
+      "body": "Each FastLED effect now reacts to sound in its own way, instead of every effect getting the same generic brightness pump. A few examples:\n\n- **Ripple:** a kick throws a ring.\n- **Plasma and ZVortex:** zoom in on the kick.\n- **Scanline and Stripes:** move with the tempo.\n- **PS Impact:** a kick detonates the lowest falling meteor.\n- **Sonic Boom:** keeps firing bursts when the music goes quiet.\n\nHue moves slowly, while size and brightness react fast. Full-frame flashes happen only on beats. With the sound off, every effect renders bit-identically to before, and the parity gate checks that on every surface size.\n\nThe dial got three fixes along the way:\n\n- **Knob:** steps from the dial's own pick, so the next turn lands on the next pattern.\n- **Channel:** locks only on packets heard on that channel. It had locked onto channel 2.\n- **Reboot:** after a Console reboot the dial ignored every status packet until the count caught up, so its screen snapped back."
+    },
+    {
       "build": "radar",
       "buildTitle": "tinyradar",
       "date": "2026-12-03",
@@ -5190,6 +5253,24 @@
       "body": "WLED Configger handles the fiddly part of WLED: outputs, pins, LED counts and 2D panels. Import reads a board's current setup without changing it and saves a backup. The layout is drawn on a canvas, and push writes it, reboots the board and checks that it stuck. Every device is a YAML file in a git repo, so each import, edit, backup and push is a commit.\n\nStrips can sit on the 2D canvas as rows, so matrix effects run across strips and panels together.\n\nRings came next. A 241-LED disc of nine concentric rings can't be described with WLED's panels, so the app generates a ledmap.json instead. Every LED gets its own grid cell, the one nearest its real position: on a 19×19 grid none is more than 0.7 of a cell off.\n\n> **Trap:** the first real push failed. Sending new outputs with `\"rb\":true` reboots WLED before it saves them. Push now writes, waits until the outputs are live, then reboots."
     },
     {
+      "build": "noodle",
+      "buildTitle": "Noodle 2K",
+      "date": "2026-11-29",
+      "title": "Pattern Portal: a pattern library and loadout builder on the Mac",
+      "tags": [
+        "companion-app",
+        "patternflow",
+        "fastled"
+      ],
+      "media": [
+        {
+          "src": "/buildlog/noodle/media/pattern-portal.jpg",
+          "kind": "screenshot"
+        }
+      ],
+      "body": "Pattern Portal is a local web app on the Mac that holds every pattern the rig can play: the FastLED effects, the whole Patternflow community wall and the bank's own ports. That's 409 patterns as of today. The previews run the rig's own C++ compiled to WebAssembly, so the browser shows the same code the hub75 runs, at 64×128.\n\nThe device gets a **loadout** of up to 64 Patternflow patterns and 32 FastLED effects. The ship bar takes it from loadout to flash:\n\n- **Apply:** writes both pattern lists, regenerates the tables and runs the host render gate. If anything fails, it rolls back.\n- **Compile:** builds the dial, Console and hub75, plus the bar and audio sat when the FastLED list changes.\n- **Flash:** a USB flasher that reads each board's MAC and refuses to write to the wrong board.\n\nSwapping FastLED effects in and out meant giving each effect its own source file and generating the catalog from those files. All 22 effects render bit-identically to before, on every surface size. A board that gets a different list from the Console than its own shows magenta instead of the wrong pattern.\n\n> **Note:** Nothing has been flashed from it yet. The app has to prove itself before it touches firmware."
+    },
+    {
       "build": "radar",
       "buildTitle": "tinyradar",
       "date": "2026-11-29",
@@ -5225,24 +5306,6 @@
         }
       ],
       "body": "The CYD went into its printed case. The case holds the board upside down, so the screen now turns 180°. Touch turns with it.\n\nFirmware updates over Wi-Fi didn't work on the CYD. There were two bugs:\n\n- **No room to start:** the plane feed keeps its TLS session open, about 40 KB. With it open, the update couldn't allocate its 4 KB buffer and failed with \"No Error\". The feed now closes first.\n- **Undone after 5 minutes:** a new image has to confirm it's healthy or it rolls back. Only the old renderer did that, so every update installed, booted, ran for five minutes and went back.\n\n> **Trap:** an update that installs and boots fine can still be gone five minutes later. Watch past the rollback timer before calling it done."
-    },
-    {
-      "build": "noodle",
-      "buildTitle": "Noodle 2K",
-      "date": "2026-11-29",
-      "title": "Pattern Portal: a pattern library and loadout builder on the Mac",
-      "tags": [
-        "companion-app",
-        "patternflow",
-        "fastled"
-      ],
-      "media": [
-        {
-          "src": "/buildlog/noodle/media/pattern-portal.jpg",
-          "kind": "screenshot"
-        }
-      ],
-      "body": "Pattern Portal is a local web app on the Mac that holds every pattern the rig can play: the FastLED effects, the whole Patternflow community wall and the bank's own ports. That's 409 patterns as of today. The previews run the rig's own C++ compiled to WebAssembly, so the browser shows the same code the hub75 runs, at 64×128.\n\nThe device gets a **loadout** of up to 64 Patternflow patterns and 32 FastLED effects. The ship bar takes it from loadout to flash:\n\n- **Apply:** writes both pattern lists, regenerates the tables and runs the host render gate. If anything fails, it rolls back.\n- **Compile:** builds the dial, Console and hub75, plus the bar and audio sat when the FastLED list changes.\n- **Flash:** a USB flasher that reads each board's MAC and refuses to write to the wrong board.\n\nSwapping FastLED effects in and out meant giving each effect its own source file and generating the catalog from those files. All 22 effects render bit-identically to before, on every surface size. A board that gets a different list from the Console than its own shows magenta instead of the wrong pattern.\n\n> **Note:** Nothing has been flashed from it yet. The app has to prove itself before it touches firmware."
     },
     {
       "build": "radar",
@@ -7254,19 +7317,6 @@
       "body": "Reworked the motion. The old version slid one section out and back like a tray, and sometimes nothing actually changed on screen. Now every line moves at once while part of the grid rebuilds and a colour block slides to a new cell.\n\nThat turned up a bug where remixing the whole canvas skipped moving the lines at all.\n\nThe Color knob is one smooth sweep now, built on the spacing between Mondrian's own red, blue and yellow, with his palette sitting in the middle of the range.\n\nFlashed it to the rig and every colour was wrong. Took me a minute to notice the global palette tint was still switched on, quietly re-mapping a pattern that brings its own colours."
     },
     {
-      "build": "vizbot",
-      "buildTitle": "vizBot",
-      "date": "2026-09-16",
-      "title": "Faces base: vizBot in a CoreS3 game base",
-      "tags": [
-        "faces",
-        "cores3",
-        "leds"
-      ],
-      "media": [],
-      "body": "New target for a CoreS3 sitting in an M5Stack Faces Bottom3: a gamepad panel and two rows of five SK6812 LEDs. It shares flash with the kFun game console, and a chooser in the factory partition picks between them.\n\nIt's deliberately not the Stackchan target. That one assumes servos, head touch and a power monitor without probing, so here it would report a healthy servo stack and then block the loop for about 4.6 s every five minutes hunting for hardware that isn't there. The new flag pulls in the LED effect engine and nothing else, and all ten LED modes run unchanged on the 10-LED strip.\n\n> **Trap:** the strips' data line is GPIO13, which is also the CoreS3's I2S bit clock. Mic, speaker and LEDs can't all run. Audio no longer starts at boot, because just starting the mic filled the strips with garbage."
-    },
-    {
       "build": "noodle",
       "buildTitle": "Noodle 2K",
       "date": "2026-09-16",
@@ -7283,6 +7333,19 @@
         }
       ],
       "body": "Wrote my first pattern from scratch for the Patternflow bank: a Mondrian grid that keeps rearranging itself.\n\nIt builds a layout by splitting the canvas in two, then splitting the pieces, which is roughly how the paintings are put together. Whatever it lands on is a valid composition rather than a scatter of rectangles.\n\nWorked it out in JavaScript first, in a small browser harness, then hand-ported it to C++ for the hub75. The two versions match pixel for pixel, which is the only reason I trust the port."
+    },
+    {
+      "build": "vizbot",
+      "buildTitle": "vizBot",
+      "date": "2026-09-16",
+      "title": "Faces base: vizBot in a CoreS3 game base",
+      "tags": [
+        "faces",
+        "cores3",
+        "leds"
+      ],
+      "media": [],
+      "body": "New target for a CoreS3 sitting in an M5Stack Faces Bottom3: a gamepad panel and two rows of five SK6812 LEDs. It shares flash with the kFun game console, and a chooser in the factory partition picks between them.\n\nIt's deliberately not the Stackchan target. That one assumes servos, head touch and a power monitor without probing, so here it would report a healthy servo stack and then block the loop for about 4.6 s every five minutes hunting for hardware that isn't there. The new flag pulls in the LED effect engine and nothing else, and all ten LED modes run unchanged on the 10-LED strip.\n\n> **Trap:** the strips' data line is GPIO13, which is also the CoreS3's I2S bit clock. Mic, speaker and LEDs can't all run. Audio no longer starts at boot, because just starting the mic filled the strips with garbage."
     },
     {
       "build": "kfun",
@@ -8049,6 +8112,18 @@
       "body": "Put the C3's onboard RGB LED to work as a status light, and laid a scanning overlay over the scope so it reads like radar instead of a plot.\n\nDropped the 100 km range while I was there. The projection distortion gets silly at that zoom and I never once used it. The close ranges are the useful ones."
     },
     {
+      "build": "noodle",
+      "buildTitle": "Noodle 2K",
+      "date": "2026-06-13",
+      "title": "Portability pass + matrix sat moves to an S3",
+      "tags": [
+        "firmware",
+        "portability"
+      ],
+      "media": [],
+      "body": "Portability pass. Every board's `platformio.ini` now pins the pioarduino platform by URL, so a build on a new machine produces the same firmware as the old one instead of whatever the toolchain drifted to.\n\nThe 12×8 matrix satellite moved to a dual-core ESP32-S3 SuperMini for the better radio, and the 16×16 got a baked Pac-Chase animation as its own source."
+    },
+    {
       "build": "radar",
       "buildTitle": "tinyradar",
       "date": "2026-06-13",
@@ -8075,18 +8150,6 @@
         }
       ],
       "body": "Started from a modern-SDK fork of a plane-radar project on the ESP32-C3 and then gutted most of it. The stock build locked up every so often: it fired a burst of ADS-B requests and buffered each whole response body. One request on a backoff, plus a stream parse with a field filter so the body is never held whole, and the lockups stopped.\n\nThe rest was one long session:\n\n- **Dual core:** the network fetch on its own task, so a poll never stalls a frame\n- **Interpolation:** targets dead-reckon between the 3-second polls instead of teleporting\n- **ESP32-S3 Super Mini:** a second target, for the better radio, with WiFi retry hardening\n- **Looks:** 16-bit colour at 80 MHz SPI, a sweep with a comet trail, 30 fps pacing\n\nBy the end it was a live scope sitting in the printed slatted cube: round LCD, green grid, real callsigns."
-    },
-    {
-      "build": "noodle",
-      "buildTitle": "Noodle 2K",
-      "date": "2026-06-13",
-      "title": "Portability pass + matrix sat moves to an S3",
-      "tags": [
-        "firmware",
-        "portability"
-      ],
-      "media": [],
-      "body": "Portability pass. Every board's `platformio.ini` now pins the pioarduino platform by URL, so a build on a new machine produces the same firmware as the old one instead of whatever the toolchain drifted to.\n\nThe 12×8 matrix satellite moved to a dual-core ESP32-S3 SuperMini for the better radio, and the 16×16 got a baked Pac-Chase animation as its own source."
     },
     {
       "build": "vizbot",
@@ -8728,5 +8791,5 @@
       "body": "First commit, and the core loop worked the same day: build a setlist, save it as a prediction.\n\nThe build-a-setlist UI went up first. Drop songs into slots, reorder them, add sets as you go. Then the song database, seeded out of several phish.net endpoints and cached to a local JSON file so the game isn't hammering their API on every page load."
     }
   ],
-  "generatedAt": "2026-12-03T20:28:17.477Z"
+  "generatedAt": "2026-12-04T20:58:46.152Z"
 }
