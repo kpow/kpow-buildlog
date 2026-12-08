@@ -42,11 +42,11 @@
       "started": "2026-05-28",
       "body": "A family of handheld consoles built from one monorepo.\n\n| Spec | tinyfun | bigfun | megafun |\n|---|---|---|---|\n| Board | LOLIN S3 Mini Pro | ESP32-S3 SuperMini | ESP32-S3 SuperMini |\n| Screen | 128×128 GC9107 | 2.0\" 320×240 ST7789 | 2.0\" 320×240 ST7789 |\n| Input | 3 buttons | d-pad + two triggers | XY joystick + click |\n| Layout | portrait | landscape | landscape |\n\ntinyfun and bigfun run the same six slots, each game adapting to the hardware it\nlands on: lean and legible on three buttons, grown into sprites and particle\njuice on six. Sometimes the slot holds a different game entirely. Invaders\nbecomes Galaga on the wide board, Breakout becomes Arkanoid.\n\nTetris · Breakout · Snake · Invaders/Galaga · SkyGrid · Backgammon\n\nmegafun runs its own set on a joystick-native framework, and shares exactly the\npiece that has to stay in lockstep: the backgammon rules engine and the ESP-NOW\nlink, so all three can play each other.\n\n## How it holds together\n\n`common/` never names a GPIO or a screen size. Pins live only in each board's\n`Config.h`, and shared code branches on two capability flags those boards\ndeclare, `KF_LANDSCAPE` and `KF_DPAD`. megafun is the reason there are two: it's\nlandscape but joystick, which one flag couldn't express. Adding a board means\ndeclaring its capabilities, not adding a device identity.\n\nThe engine is a non-blocking contract (`init` / `update(dt)` / `render`) at a\nfixed 60 Hz, with every game placement-new'd into a single 12 KB arena that fails\nto compile if it won't fit. Two rules earned the hard way: the framebuffer is\npinned to SRAM because PSRAM faults on per-pixel writes, and the quit chord is\nun-swallowable, so a misbehaving game can never trap you inside it.\n\nFavourites among the six: **SkyGrid**, an original software 3D renderer with no\nz-buffer that pushes 128 triangles at 60 fps, and **Backgammon**, fully\nrules-checked and unit-tested, playing 2-ply expectimax on bigfun with a doubling\ncube, Crawford rule and NVS match save.",
       "stats": {
-        "entries": 23,
-        "photos": 33,
-        "daysActive": 192,
+        "entries": 24,
+        "photos": 34,
+        "daysActive": 194,
         "firstEntry": "2026-05-28",
-        "lastEntry": "2026-12-05"
+        "lastEntry": "2026-12-07"
       },
       "git": null,
       "picturesOverTime": [
@@ -211,10 +211,31 @@
           "date": "2026-12-05",
           "src": "/buildlog/kfun/media/m1-meter-phone.jpg",
           "kind": "screenshot"
+        },
+        {
+          "date": "2026-12-07",
+          "src": "/buildlog/kfun/media/bg-ai-results.jpg",
+          "kind": "diagram"
         }
       ],
-      "lastEntry": "2026-12-05",
+      "lastEntry": "2026-12-07",
       "entries": [
+        {
+          "date": "2026-12-07",
+          "title": "Backgammon Hard: a neural net that taught itself",
+          "tags": [
+            "backgammon",
+            "ai",
+            "firmware"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/kfun/media/bg-ai-results.jpg",
+              "kind": "diagram"
+            }
+          ],
+          "body": "The old Hard opponent barely beat Normal: +0.07 points a game over 2,000 games. It scored positions with hand-tuned weights for pips, blots and primes, then looked one roll ahead. Looking further couldn't fix a weak score.\n\nFirst came a way to measure. `tools/bgarena` plays thousands of games natively on the laptop in duplicate pairs: same dice, seats swapped, so most of the luck cancels. Every move is checked against the rules engine, and every result comes with a 95% confidence range.\n\nThen Hard got a new brain:\n\n- **The net:** TD-Gammon style, 198 inputs, 64 hidden units, 5 outputs for win and gammon chances. It ships as 25 KB of int16 weights.\n- **Training:** pure self-play. A million games took under three minutes on 10 cores.\n- **Search:** 2-ply. The best few plays get scored against every one of the opponent's 21 rolls.\n- **Cube:** doubles and takes on the net's equity, gammons counted. It won't double a position worth more played on.\n\nThe new Hard wins 87% of games against the old one and thinks in about a third of the time. Normal stays the beatable one. Flashed to the M1.\n\n> **Dead end:** 3 million more training games, a net twice the size and different cube thresholds all measured inside the noise."
+        },
         {
           "date": "2026-12-05",
           "title": "M1 on the bench: 30 meter checks before any solder",
@@ -5145,6 +5166,24 @@
     {
       "build": "kfun",
       "buildTitle": "kFun",
+      "date": "2026-12-07",
+      "title": "Backgammon Hard: a neural net that taught itself",
+      "tags": [
+        "backgammon",
+        "ai",
+        "firmware"
+      ],
+      "media": [
+        {
+          "src": "/buildlog/kfun/media/bg-ai-results.jpg",
+          "kind": "diagram"
+        }
+      ],
+      "body": "The old Hard opponent barely beat Normal: +0.07 points a game over 2,000 games. It scored positions with hand-tuned weights for pips, blots and primes, then looked one roll ahead. Looking further couldn't fix a weak score.\n\nFirst came a way to measure. `tools/bgarena` plays thousands of games natively on the laptop in duplicate pairs: same dice, seats swapped, so most of the luck cancels. Every move is checked against the rules engine, and every result comes with a 95% confidence range.\n\nThen Hard got a new brain:\n\n- **The net:** TD-Gammon style, 198 inputs, 64 hidden units, 5 outputs for win and gammon chances. It ships as 25 KB of int16 weights.\n- **Training:** pure self-play. A million games took under three minutes on 10 cores.\n- **Search:** 2-ply. The best few plays get scored against every one of the opponent's 21 rolls.\n- **Cube:** doubles and takes on the net's equity, gammons counted. It won't double a position worth more played on.\n\nThe new Hard wins 87% of games against the old one and thinks in about a third of the time. Normal stays the beatable one. Flashed to the M1.\n\n> **Dead end:** 3 million more training games, a net twice the size and different cube thresholds all measured inside the noise."
+    },
+    {
+      "build": "kfun",
+      "buildTitle": "kFun",
       "date": "2026-12-05",
       "title": "M1 on the bench: 30 meter checks before any solder",
       "tags": [
@@ -8875,5 +8914,5 @@
       "body": "First commit, and the core loop worked the same day: build a setlist, save it as a prediction.\n\nThe build-a-setlist UI went up first. Drop songs into slots, reorder them, add sets as you go. Then the song database, seeded out of several phish.net endpoints and cached to a local JSON file so the game isn't hammering their API on every page load."
     }
   ],
-  "generatedAt": "2026-12-05T16:32:05.753Z"
+  "generatedAt": "2026-12-08T04:20:54.575Z"
 }
