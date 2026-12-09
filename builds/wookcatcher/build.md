@@ -38,6 +38,8 @@ desktop simulator and the chip from the same C++.
 The **Kaleido port** is what the pendant wears today. It started as my
 ESP-Mosaico Kaleido app and now runs on both round boards:
 
+> **Note:** the port was inspired by the work of [@trashgirlart](https://www.instagram.com/trashgirlart/) on Instagram.
+
 - **Sources:** three generated patterns (Lava Cells, Flora, Marbling) painted
   into a 256×256 texture.
 - **Symmetry:** Radial, Triangle, Square, Snowflake and Tunnel mirrors, plus
