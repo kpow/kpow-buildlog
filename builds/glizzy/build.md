@@ -1,12 +1,12 @@
 ---
-slug: wookcatcher
-title: wookcatcher
+slug: glizzy
+title: glizzy
 status: active
 kind: hybrid
 summary: A kaleidoscope you wear to shows. Turn it. Swipe it. Get lost.
 stack: [ESP32-S3, ESP-IDF, PlatformIO, FreeRTOS, SolidCraft]
 tags: [wearable, display, firmware]
-repo: kpow/wook-catcher
+repo: kpow/glizzy
 facts:
   fps: 25
   palettes: 13
@@ -30,7 +30,7 @@ build from one codebase.
 
 ## Two engines
 
-The **wook engine** is the audio-reactive one: a 16-byte look genome drives
+The **glizzy engine** is the audio-reactive one: a 16-byte look genome drives
 stacked generators (CYMA, TUNNEL, PULSE, PLATE, GOO, KALEIDO), a beat clock
 and a song arc that builds, peaks, breaks down and reseeds. It runs on the
 desktop simulator and the chip from the same C++.
@@ -38,7 +38,7 @@ desktop simulator and the chip from the same C++.
 The **Kaleido port** is what the pendant wears today. It started as my
 ESP-Mosaico Kaleido app and now runs on both round boards:
 
-> **Note:** the port was inspired by the work of [@trashgirl_art](https://www.instagram.com/trashgirl_art/) and [@strangedreamupstream](https://www.instagram.com/strangedreamupstream/) on Instagram, which is also where I found the word wookcatcher.
+> **Note:** the port was inspired by the work of [@trashgirl_art](https://www.instagram.com/trashgirl_art/) and [@strangedreamupstream](https://www.instagram.com/strangedreamupstream/) on Instagram.
 
 - **Sources:** three generated patterns (Lava Cells, Flora, Marbling) painted
   into a 256×256 texture.
@@ -54,7 +54,7 @@ The BOOT key makes a new random mix on every tap: symmetry, mirrors, zoom,
 spin, speed, palette and plate all reroll, and the change glides in over a
 second instead of cutting. Hold it 2 s to switch off. Swipe to slide the
 picture, twirl to turn the lines, pinch to zoom, and triple-tap for the
-controls. A phone page at `wookcatcher.local` comes up only when you ask for
+controls. A phone page on its own Wi-Fi (`glizzy-XXXX`) comes up only when you ask for
 it in Settings, since Wi-Fi costs battery.
 
 ## The case

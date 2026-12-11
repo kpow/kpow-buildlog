@@ -1,8 +1,8 @@
 {
   "builds": [
     {
-      "slug": "wookcatcher",
-      "title": "wookcatcher",
+      "slug": "glizzy",
+      "title": "glizzy",
       "status": "active",
       "kind": "hybrid",
       "summary": "A kaleidoscope you wear to shows. Turn it. Swipe it. Get lost.",
@@ -24,12 +24,12 @@
         "palettes": "13",
         "case": "55 mm"
       },
-      "repo": "kpow/wook-catcher",
-      "hero": "/buildlog/wookcatcher/media/hero.jpg",
-      "heroVideo": "/buildlog/wookcatcher/media/hero.mp4",
+      "repo": "kpow/glizzy",
+      "hero": "/buildlog/glizzy/media/hero.jpg",
+      "heroVideo": "/buildlog/glizzy/media/hero.mp4",
       "links": [],
       "started": "2026-12-05",
-      "body": "A round-screen art medallion to wear at shows: layered mandalas, sacred\ngeometry and liquid colour that keep moving and never sit still long enough\nto burn in. Every unit is an ESP32-S3 on a round touch screen, and they all\nbuild from one codebase.\n\n## The units\n\n- **1.28 pendant:** a Waveshare ESP32-S3-Touch-LCD-1.28 (GC9A01, 240×240) with\n  a 500 mAh LiPo, in a printed case. It started as the dev stand-in and turned\n  out good enough to wear, so it's a full member of the lineup now.\n- **1.75C medallions:** three Waveshare ESP32-S3-Touch-AMOLED-1.75C boards\n  (466×466 AMOLED). Due mid-December.\n\n## Two engines\n\nThe **wook engine** is the audio-reactive one: a 16-byte look genome drives\nstacked generators (CYMA, TUNNEL, PULSE, PLATE, GOO, KALEIDO), a beat clock\nand a song arc that builds, peaks, breaks down and reseeds. It runs on the\ndesktop simulator and the chip from the same C++.\n\nThe **Kaleido port** is what the pendant wears today. It started as my\nESP-Mosaico Kaleido app and now runs on both round boards:\n\n> **Note:** the port was inspired by the work of [@trashgirl_art](https://www.instagram.com/trashgirl_art/) and [@strangedreamupstream](https://www.instagram.com/strangedreamupstream/) on Instagram, which is also where I found the word wookcatcher.\n\n- **Sources:** three generated patterns (Lava Cells, Flora, Marbling) painted\n  into a 256×256 texture.\n- **Symmetry:** Radial, Triangle, Square, Snowflake and Tunnel mirrors, plus\n  two drum looks, Cathedral and Acid Bloom.\n- **Line plates:** Flower, Rosette, Metatron, Web and Spiral glow in the dark\n  gaps behind the picture.\n- **Colour:** 13 designed palettes that morph slowly from one to the next.\n\n## Hands on\n\nThe BOOT key makes a new random mix on every tap: symmetry, mirrors, zoom,\nspin, speed, palette and plate all reroll, and the change glides in over a\nsecond instead of cutting. Hold it 2 s to switch off. Swipe to slide the\npicture, twirl to turn the lines, pinch to zoom, and triple-tap for the\ncontrols. A phone page at `wookcatcher.local` comes up only when you ask for\nit in Settings, since Wi-Fi costs battery.\n\n## The case\n\nØ55 mm and 23.3 mm deep, modelled in SolidCraft and printed in five parts. The\nback is a jar lid: a threaded M50 ring holds a lid keyed to the carrier, so its\nflex tab always sits over BOOT and a loose push-pin presses the button through\nit. The battery rides diagonally in a fence on the lid, and a fin loop takes a\ncord.",
+      "body": "A round-screen art medallion to wear at shows: layered mandalas, sacred\ngeometry and liquid colour that keep moving and never sit still long enough\nto burn in. Every unit is an ESP32-S3 on a round touch screen, and they all\nbuild from one codebase.\n\n## The units\n\n- **1.28 pendant:** a Waveshare ESP32-S3-Touch-LCD-1.28 (GC9A01, 240×240) with\n  a 500 mAh LiPo, in a printed case. It started as the dev stand-in and turned\n  out good enough to wear, so it's a full member of the lineup now.\n- **1.75C medallions:** three Waveshare ESP32-S3-Touch-AMOLED-1.75C boards\n  (466×466 AMOLED). Due mid-December.\n\n## Two engines\n\nThe **glizzy engine** is the audio-reactive one: a 16-byte look genome drives\nstacked generators (CYMA, TUNNEL, PULSE, PLATE, GOO, KALEIDO), a beat clock\nand a song arc that builds, peaks, breaks down and reseeds. It runs on the\ndesktop simulator and the chip from the same C++.\n\nThe **Kaleido port** is what the pendant wears today. It started as my\nESP-Mosaico Kaleido app and now runs on both round boards:\n\n> **Note:** the port was inspired by the work of [@trashgirl_art](https://www.instagram.com/trashgirl_art/) and [@strangedreamupstream](https://www.instagram.com/strangedreamupstream/) on Instagram.\n\n- **Sources:** three generated patterns (Lava Cells, Flora, Marbling) painted\n  into a 256×256 texture.\n- **Symmetry:** Radial, Triangle, Square, Snowflake and Tunnel mirrors, plus\n  two drum looks, Cathedral and Acid Bloom.\n- **Line plates:** Flower, Rosette, Metatron, Web and Spiral glow in the dark\n  gaps behind the picture.\n- **Colour:** 13 designed palettes that morph slowly from one to the next.\n\n## Hands on\n\nThe BOOT key makes a new random mix on every tap: symmetry, mirrors, zoom,\nspin, speed, palette and plate all reroll, and the change glides in over a\nsecond instead of cutting. Hold it 2 s to switch off. Swipe to slide the\npicture, twirl to turn the lines, pinch to zoom, and triple-tap for the\ncontrols. A phone page on its own Wi-Fi (`glizzy-XXXX`) comes up only when you ask for\nit in Settings, since Wi-Fi costs battery.\n\n## The case\n\nØ55 mm and 23.3 mm deep, modelled in SolidCraft and printed in five parts. The\nback is a jar lid: a threaded M50 ring holds a lid keyed to the carrier, so its\nflex tab always sits over BOOT and a loose push-pin presses the button through\nit. The battery rides diagonally in a fence on the lid, and a fin loop takes a\ncord.",
       "stats": {
         "entries": 4,
         "photos": 4,
@@ -41,23 +41,23 @@
       "picturesOverTime": [
         {
           "date": "2026-12-05",
-          "src": "/buildlog/wookcatcher/media/first-sim-snap.jpg",
+          "src": "/buildlog/glizzy/media/first-sim-snap.jpg",
           "kind": "render"
         },
         {
           "date": "2026-12-07",
-          "src": "/buildlog/wookcatcher/media/sacred-plates.jpg",
+          "src": "/buildlog/glizzy/media/sacred-plates.jpg",
           "kind": "render"
         },
         {
           "date": "2026-12-08",
-          "src": "/buildlog/wookcatcher/media/bold-sheet.jpg",
+          "src": "/buildlog/glizzy/media/bold-sheet.jpg",
           "kind": "render"
         },
         {
           "date": "2026-12-09",
-          "src": "/buildlog/wookcatcher/media/pendant-demo.mp4",
-          "poster": "/buildlog/wookcatcher/media/pendant-demo.jpg"
+          "src": "/buildlog/glizzy/media/pendant-demo.mp4",
+          "poster": "/buildlog/glizzy/media/pendant-demo.jpg"
         }
       ],
       "lastEntry": "2026-12-09",
@@ -72,8 +72,8 @@
           ],
           "media": [
             {
-              "src": "/buildlog/wookcatcher/media/pendant-demo.mp4",
-              "poster": "/buildlog/wookcatcher/media/pendant-demo.jpg"
+              "src": "/buildlog/glizzy/media/pendant-demo.mp4",
+              "poster": "/buildlog/glizzy/media/pendant-demo.jpg"
             }
           ],
           "body": "Inspired by the work of [@trashgirl_art](https://www.instagram.com/trashgirl_art/) and [@strangedreamupstream](https://www.instagram.com/strangedreamupstream/) on Instagram, my ESP-Mosaico Kaleido app came over to the round boards and became the pendant's firmware. Over two days it gained the sacred-geometry line plates, 13 palettes, the round Orbit UI and 25 fps on every look on the 1.28. The BOOT key turned into the power key as well as the mix button.\n\nThe case reached v4 on the evening of the 8th. A threaded ring holds a keyed lid with a flex tab, and a push-pin carries a press on the tab through to BOOT.\n\nToday's fixes came from wearing it:\n\n- **Empty screen:** the view now aims at where the kaleidoscope actually samples. In the simulator, frames under 15 % lit dropped from 5.4 % to 0.2 % across 120 random mixes.\n- **Menu:** it takes a triple tap now, so swipes and pinches don't pop it open. Freeze is gone.\n- **Mixes:** zoom, spin and plates glide in over 1.2 s, and Chrome, Pastel and Earth got recoloured.\n\n> **Dead end:** aiming the view at the brightest patch of the texture made things slightly worse. The kaleidoscope samples one thin slice that points along a slow spin, so the centre can sit on bright shapes while the slice points into black.\n\nIt started as the dev stand-in. It's a full member of the lineup now."
@@ -87,7 +87,7 @@
           ],
           "media": [
             {
-              "src": "/buildlog/wookcatcher/media/bold-sheet.jpg",
+              "src": "/buildlog/glizzy/media/bold-sheet.jpg",
               "kind": "render"
             }
           ],
@@ -103,7 +103,7 @@
           ],
           "media": [
             {
-              "src": "/buildlog/wookcatcher/media/sacred-plates.jpg",
+              "src": "/buildlog/glizzy/media/sacred-plates.jpg",
               "kind": "render"
             }
           ],
@@ -119,7 +119,7 @@
           ],
           "media": [
             {
-              "src": "/buildlog/wookcatcher/media/first-sim-snap.jpg",
+              "src": "/buildlog/glizzy/media/first-sim-snap.jpg",
               "kind": "render"
             }
           ],
@@ -5312,8 +5312,8 @@
   ],
   "recent": [
     {
-      "build": "wookcatcher",
-      "buildTitle": "wookcatcher",
+      "build": "glizzy",
+      "buildTitle": "glizzy",
       "date": "2026-12-09",
       "title": "The 1.28 pendant: Kaleido in a screw-back case",
       "tags": [
@@ -5323,15 +5323,15 @@
       ],
       "media": [
         {
-          "src": "/buildlog/wookcatcher/media/pendant-demo.mp4",
-          "poster": "/buildlog/wookcatcher/media/pendant-demo.jpg"
+          "src": "/buildlog/glizzy/media/pendant-demo.mp4",
+          "poster": "/buildlog/glizzy/media/pendant-demo.jpg"
         }
       ],
       "body": "Inspired by the work of [@trashgirl_art](https://www.instagram.com/trashgirl_art/) and [@strangedreamupstream](https://www.instagram.com/strangedreamupstream/) on Instagram, my ESP-Mosaico Kaleido app came over to the round boards and became the pendant's firmware. Over two days it gained the sacred-geometry line plates, 13 palettes, the round Orbit UI and 25 fps on every look on the 1.28. The BOOT key turned into the power key as well as the mix button.\n\nThe case reached v4 on the evening of the 8th. A threaded ring holds a keyed lid with a flex tab, and a push-pin carries a press on the tab through to BOOT.\n\nToday's fixes came from wearing it:\n\n- **Empty screen:** the view now aims at where the kaleidoscope actually samples. In the simulator, frames under 15 % lit dropped from 5.4 % to 0.2 % across 120 random mixes.\n- **Menu:** it takes a triple tap now, so swipes and pinches don't pop it open. Freeze is gone.\n- **Mixes:** zoom, spin and plates glide in over 1.2 s, and Chrome, Pastel and Earth got recoloured.\n\n> **Dead end:** aiming the view at the brightest patch of the texture made things slightly worse. The kaleidoscope samples one thin slice that points along a slow spin, so the centre can sit on bright shapes while the slice points into black.\n\nIt started as the dev stand-in. It's a full member of the lineup now."
     },
     {
-      "build": "wookcatcher",
-      "buildTitle": "wookcatcher",
+      "build": "glizzy",
+      "buildTitle": "glizzy",
       "date": "2026-12-08",
       "title": "Bold structure, fine lace, no hexagram",
       "tags": [
@@ -5340,7 +5340,7 @@
       ],
       "media": [
         {
-          "src": "/buildlog/wookcatcher/media/bold-sheet.jpg",
+          "src": "/buildlog/glizzy/media/bold-sheet.jpg",
           "kind": "render"
         }
       ],
@@ -5365,8 +5365,8 @@
       "body": "The 3.5\" CYD has a case now, in the style of the v2 round radar, and it's mostly done. The faceplate slides in as an inlay and the screen leans back 15 degrees. There's no button, the USB-C port is on the side, and the keyboard insert is reused from v2 next to a new wordmark insert.\n\n- **Touch gap:** standoffs leave 0.4 mm behind the panel. Pressed against the case, the resistive touch reads a finger that never lets go.\n- **Print files:** PLA and PETG 3MFs, STEPs and the SolidCraft source. SolidCraft exported the faceplate as 12 loose pieces and the wordmark as 9, which Bambu Studio scattered across the plate. They're repacked as one object with a part per colour.\n- **Rotation:** the screen is flipped 180 degrees to sit right in the case, and touch follows it."
     },
     {
-      "build": "wookcatcher",
-      "buildTitle": "wookcatcher",
+      "build": "glizzy",
+      "buildTitle": "glizzy",
       "date": "2026-12-07",
       "title": "On the chip: 3 fps to 19, ring light and sacred plates",
       "tags": [
@@ -5376,7 +5376,7 @@
       ],
       "media": [
         {
-          "src": "/buildlog/wookcatcher/media/sacred-plates.jpg",
+          "src": "/buildlog/glizzy/media/sacred-plates.jpg",
           "kind": "render"
         }
       ],
@@ -5401,8 +5401,8 @@
       "body": "The old Hard opponent barely beat Normal: +0.07 points a game over 2,000 games. It scored positions with hand-tuned weights for pips, blots and primes, then looked one roll ahead. Looking further couldn't fix a weak score.\n\nFirst came a way to measure. `tools/bgarena` plays thousands of games natively on the laptop in duplicate pairs: same dice, seats swapped, so most of the luck cancels. Every move is checked against the rules engine, and every result comes with a 95% confidence range.\n\nThen Hard got a new brain:\n\n- **The net:** TD-Gammon style, 198 inputs, 64 hidden units, 5 outputs for win and gammon chances. It ships as 25 KB of int16 weights.\n- **Training:** pure self-play. A million games took under three minutes on 10 cores.\n- **Search:** 2-ply. The best few plays get scored against every one of the opponent's 21 rolls.\n- **Cube:** doubles and takes on the net's equity, gammons counted. It won't double a position worth more played on.\n\nThe new Hard wins 87% of games against the old one and thinks in about a third of the time. Normal stays the beatable one. Flashed to the M1.\n\n> **Dead end:** 3 million more training games, a net twice the size and different cube thresholds all measured inside the noise."
     },
     {
-      "build": "wookcatcher",
-      "buildTitle": "wookcatcher",
+      "build": "glizzy",
+      "buildTitle": "glizzy",
       "date": "2026-12-05",
       "title": "Requirements, an audio port and engine steps A to C",
       "tags": [
@@ -5412,7 +5412,7 @@
       ],
       "media": [
         {
-          "src": "/buildlog/wookcatcher/media/first-sim-snap.jpg",
+          "src": "/buildlog/glizzy/media/first-sim-snap.jpg",
           "kind": "render"
         }
       ],
@@ -9151,5 +9151,5 @@
       "body": "First commit, and the core loop worked the same day: build a setlist, save it as a prediction.\n\nThe build-a-setlist UI went up first. Drop songs into slots, reorder them, add sets as you go. Then the song database, seeded out of several phish.net endpoints and cached to a local JSON file so the game isn't hammering their API on every page load."
     }
   ],
-  "generatedAt": "2026-12-09T18:02:01.568Z"
+  "generatedAt": "2026-12-11T00:45:06.170Z"
 }
