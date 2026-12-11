@@ -19,21 +19,26 @@ links:
   - { label: repo, url: https://github.com/kpow/kfun }
 started: 2026-05-28
 ---
-A family of handheld consoles built from one monorepo.
+A family of handheld consoles built from one monorepo. tinyfun is the one being
+built as a fleet. bigfun and megafun were explorations.
 
-| Spec | tinyfun | bigfun | megafun |
+| Spec | tinyfun M1 | bigfun (exploration) | megafun (exploration) |
 |---|---|---|---|
-| Board | LOLIN S3 Mini Pro | ESP32-S3 SuperMini | ESP32-S3 SuperMini |
-| Screen | 128×128 GC9107 | 2.0" 320×240 ST7789 | 2.0" 320×240 ST7789 |
-| Input | 3 buttons | d-pad + two triggers | XY joystick + click |
+| Board | ESP32-S3 SuperMini on a carrier PCB | ESP32-S3 SuperMini | ESP32-S3 SuperMini |
+| Screen | 1.3" 240×240 ST7789 | 2.0" 320×240 ST7789 | 2.0" 320×240 ST7789 |
+| Input | d-pad + OK | d-pad + two triggers | XY joystick + click |
 | Layout | portrait | landscape | landscape |
 
 tinyfun and bigfun run the same six slots, each game adapting to the hardware it
-lands on: lean and legible on three buttons, grown into sprites and particle
-juice on six. Sometimes the slot holds a different game entirely. Invaders
-becomes Galaga on the wide board, Breakout becomes Arkanoid.
+lands on: lean and legible on the small square screen, grown into sprites and
+particle juice on the wide one. Sometimes the slot holds a different game
+entirely. Invaders becomes Galaga on the wide board, Breakout becomes Arkanoid.
 
 Tetris · Breakout · Snake · Invaders/Galaga · SkyGrid · Backgammon
+
+megafun runs its own set on a joystick-native framework, and shares exactly the
+piece that has to stay in lockstep: the backgammon rules engine and the ESP-NOW
+link, so all three can play each other.
 
 ## tinyFun M1
 
@@ -44,10 +49,6 @@ The newest tinyfun is its own board: an ESP32-S3 SuperMini on a carrier PCB made
 - **Power:** a TP4056 charger and a 500 mAh cell.
 - **Sound:** an I2S amp and speaker, and every game has its own sound set.
 - **Case:** printed in two colours, with grip wings below the buttons.
-
-megafun runs its own set on a joystick-native framework, and shares exactly the
-piece that has to stay in lockstep: the backgammon rules engine and the ESP-NOW
-link, so all three can play each other.
 
 ## How it holds together
 
