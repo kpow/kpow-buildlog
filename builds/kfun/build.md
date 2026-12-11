@@ -11,7 +11,8 @@ repo: kpow/kfun
 facts:
   consoles: 3
   games: 6
-hero: media/megafun-hero.jpg
+hero: media/tinyfun-m1-case.jpg
+heroVideo: media/tinyfun-m1-case.mp4
 links:
   - { label: tinyfun guide, url: https://kpow.xyz/tinyfun }
   - { label: tinyfun updates, url: https://kpow.xyz/tinyfun/update }
@@ -33,6 +34,16 @@ juice on six. Sometimes the slot holds a different game entirely. Invaders
 becomes Galaga on the wide board, Breakout becomes Arkanoid.
 
 Tetris · Breakout · Snake · Invaders/Galaga · SkyGrid · Backgammon
+
+## tinyFun M1
+
+The newest tinyfun is its own board: an ESP32-S3 SuperMini on a carrier PCB made by JLC.
+
+- **Screen:** 240×240. Games scale at draw time, so text and lines stay crisp.
+- **Controls:** five buttons, a d-pad plus OK.
+- **Power:** a TP4056 charger and a 500 mAh cell.
+- **Sound:** an I2S amp and speaker, and every game has its own sound set.
+- **Case:** printed in two colours, with grip wings below the buttons.
 
 megafun runs its own set on a joystick-native framework, and shares exactly the
 piece that has to stay in lockstep: the backgammon rules engine and the ESP-NOW
