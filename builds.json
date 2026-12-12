@@ -40,8 +40,8 @@
       "started": "2026-09-24",
       "body": "A Mac menu bar app that takes over the lighting on a ROCCAT Vulcan Pro TKL, one\nkey at a time, plus a desk controller next to the keyboard. It started as vizKeys\nand was renamed vizMac once the controller grew past the keyboard.\n\n## The keyboard side\n\nvizMac talks to the Vulcan over USB HID in its direct mode and redraws every key\non a fixed frame rate. It backs up the keyboard's own lighting first and puts it\nback on every exit path, so quitting leaves the keyboard as it was.\n\nThe effects come in four groups:\n\n- **Keys:** reactive, ripple and heatmap, driven by the keyboard's own keypress reports.\n- **Audio:** spectrum and pulse, from whatever the Mac is playing, via a Core Audio process tap.\n- **Ambient:** rainbow, noise and solid.\n- **Noodle:** 17 effects and 23 palettes from Noodle 2K. The C++ is compiled unchanged into a Mac library and drawn on a 36×12 canvas that each key samples.\n\nIt runs as vizMac.app: a skull in the menu bar, with a web UI for settings. It\nstarts at login and reconnects by itself after an unplug or sleep.\n\n## The desk controller\n\nA Waveshare ESP32-S3-Tiny with a 2.4\" ST7789 screen, a rotary encoder with push, a\nKO button and two chained 8×8 WS2812 panels as a 16×8 display. The second one built\nadds four key switches, one per mode. It finds vizMac on\nWi-Fi over Bonjour and pairs with a 6-character code.\n\nIt has five modes behind a mode picker:\n\n- **Keys:** pick and tune the keyboard effects. The 16×8 shows the keyboard.\n- **Now Playing:** Spotify or Music with album art. Turn to skip. The 16×8 is a palette EQ.\n- **Clock:** an analog face and a focus timer that flashes the keyboard when it ends.\n- **WLED:** the lights on the network, picked and ordered in the web UI, controlled directly, with a live peek of each light.\n- **Mac:** volume, play/pause and the F-row keys of the Mac running vizMac. Keys 3 and 4 together open it.\n\nIt doesn't receive pixels from vizMac. vizMac sends a small sync packet each frame (clock,\naudio, keypresses) and the controller renders the effects itself at 40 fps.\n\nWi-Fi is set up from a phone by QR code. Firmware updates come over Wi-Fi from the\nweb UI. The controller sleeps and wakes with the Mac.",
       "stats": {
-        "entries": 19,
-        "photos": 31,
+        "entries": 20,
+        "photos": 35,
         "daysActive": 80,
         "firstEntry": "2026-09-24",
         "lastEntry": "2026-12-12"
@@ -164,6 +164,24 @@
         },
         {
           "date": "2026-12-12",
+          "src": "/buildlog/vizmac/media/mini-and-controller.mp4",
+          "poster": "/buildlog/vizmac/media/mini-and-controller.jpg",
+          "caption": "Both controllers driving the keyboard, then the WLED lights."
+        },
+        {
+          "date": "2026-12-12",
+          "src": "/buildlog/vizmac/media/mini-xorcery.jpg"
+        },
+        {
+          "date": "2026-12-12",
+          "src": "/buildlog/vizmac/media/mini-xorcery-2.jpg"
+        },
+        {
+          "date": "2026-12-12",
+          "src": "/buildlog/vizmac/media/controller-sine.jpg"
+        },
+        {
+          "date": "2026-12-12",
           "src": "/buildlog/vizmac/media/mini-in-hand.mp4",
           "poster": "/buildlog/vizmac/media/mini-in-hand.jpg"
         },
@@ -196,6 +214,32 @@
       ],
       "lastEntry": "2026-12-12",
       "entries": [
+        {
+          "date": "2026-12-12",
+          "title": "vizMac mini: the screen gets its colour back, and it makes noise",
+          "tags": [
+            "controller",
+            "tinyfun",
+            "audio"
+          ],
+          "media": [
+            {
+              "src": "/buildlog/vizmac/media/mini-and-controller.mp4",
+              "poster": "/buildlog/vizmac/media/mini-and-controller.jpg",
+              "caption": "Both controllers driving the keyboard, then the WLED lights."
+            },
+            {
+              "src": "/buildlog/vizmac/media/mini-xorcery.jpg"
+            },
+            {
+              "src": "/buildlog/vizmac/media/mini-xorcery-2.jpg"
+            },
+            {
+              "src": "/buildlog/vizmac/media/controller-sine.jpg"
+            }
+          ],
+          "body": "The first morning look at the mini showed a washed-out screen. It was already sending tinyFun's tuned gamma and voltage values, so the numbers were right. The timing was wrong.\n\n> **Trap:** this ST7789 glass is very particular about order and timing. tinyFun writes the whole tune twice: once at init, then again about 400 ms later with the backlight last, at 190/255 PWM. One write at init gives the same registers and a flat picture.\n\nThe mini now does exactly that. A serial `panel` command can also flip through five looks live, which made the A/B quick.\n\nThe M1 has a speaker, so the mini got tinyFun's sounds too. tinyFun's synth and its console sound set run on their own task, so a press never waits for audio.\n\n- **Lists:** the same cursor tick as tinyFun's menus.\n- **Modes:** each card has its own note on a pentatonic ladder, so you hear where you are.\n- **Opening a mode:** tinyFun's launch whoosh was harsh here, so the mini has its own softer climb on a triangle wave with a bell on top.\n- **Level:** 3x tinyFun's default. The speaker sits behind a wall in this case and sounds muffled. The next enclosure gives it a proper spot, and then it can come back down."
+        },
         {
           "date": "2026-12-12",
           "title": "vizMac mini: a tinyFun M1 games console turned controller",
@@ -5404,6 +5448,34 @@
       "build": "vizmac",
       "buildTitle": "vizMac",
       "date": "2026-12-12",
+      "title": "vizMac mini: the screen gets its colour back, and it makes noise",
+      "tags": [
+        "controller",
+        "tinyfun",
+        "audio"
+      ],
+      "media": [
+        {
+          "src": "/buildlog/vizmac/media/mini-and-controller.mp4",
+          "poster": "/buildlog/vizmac/media/mini-and-controller.jpg",
+          "caption": "Both controllers driving the keyboard, then the WLED lights."
+        },
+        {
+          "src": "/buildlog/vizmac/media/mini-xorcery.jpg"
+        },
+        {
+          "src": "/buildlog/vizmac/media/mini-xorcery-2.jpg"
+        },
+        {
+          "src": "/buildlog/vizmac/media/controller-sine.jpg"
+        }
+      ],
+      "body": "The first morning look at the mini showed a washed-out screen. It was already sending tinyFun's tuned gamma and voltage values, so the numbers were right. The timing was wrong.\n\n> **Trap:** this ST7789 glass is very particular about order and timing. tinyFun writes the whole tune twice: once at init, then again about 400 ms later with the backlight last, at 190/255 PWM. One write at init gives the same registers and a flat picture.\n\nThe mini now does exactly that. A serial `panel` command can also flip through five looks live, which made the A/B quick.\n\nThe M1 has a speaker, so the mini got tinyFun's sounds too. tinyFun's synth and its console sound set run on their own task, so a press never waits for audio.\n\n- **Lists:** the same cursor tick as tinyFun's menus.\n- **Modes:** each card has its own note on a pentatonic ladder, so you hear where you are.\n- **Opening a mode:** tinyFun's launch whoosh was harsh here, so the mini has its own softer climb on a triangle wave with a bell on top.\n- **Level:** 3x tinyFun's default. The speaker sits behind a wall in this case and sounds muffled. The next enclosure gives it a proper spot, and then it can come back down."
+    },
+    {
+      "build": "vizmac",
+      "buildTitle": "vizMac",
+      "date": "2026-12-12",
       "title": "vizMac mini: a tinyFun M1 games console turned controller",
       "tags": [
         "controller",
@@ -9297,5 +9369,5 @@
       "body": "First commit, and the core loop worked the same day: build a setlist, save it as a prediction.\n\nThe build-a-setlist UI went up first. Drop songs into slots, reorder them, add sets as you go. Then the song database, seeded out of several phish.net endpoints and cached to a local JSON file so the game isn't hammering their API on every page load."
     }
   ],
-  "generatedAt": "2026-12-12T13:33:32.407Z"
+  "generatedAt": "2026-12-12T14:42:04.218Z"
 }
