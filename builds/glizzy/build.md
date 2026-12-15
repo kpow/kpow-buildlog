@@ -53,8 +53,7 @@ ESP-Mosaico Kaleido app and now runs on both round boards:
 The BOOT key makes a new random mix on every tap: symmetry, mirrors, zoom,
 spin, speed, palette and plate all reroll, and the change glides in over a
 second instead of cutting. Hold it 2 s to switch off. Swipe to slide the
-picture, twirl to turn the lines, pinch to zoom, and triple-tap for the
-controls. A phone page on its own Wi-Fi (`glizzy-XXXX`) comes up only when you ask for
+picture, twirl to turn the lines, and triple-tap for the controls. A phone page on its own Wi-Fi (`glizzy-XXXX`) comes up only when you ask for
 it in Settings, since Wi-Fi costs battery.
 
 ## The case
